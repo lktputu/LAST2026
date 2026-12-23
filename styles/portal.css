@@ -1,0 +1,463 @@
+/* Page 1: Painterly Rose Curtain Intro (Video 1) & Three Doors Portal (Image 1) */
+
+body {
+  background: #172b19;
+}
+
+/* --- Video 1 Intro Curtain --- */
+.intro-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: transparent;
+  pointer-events: all;
+  overflow: hidden;
+}
+
+.intro-curtain.is-parting {
+  pointer-events: none;
+}
+
+.intro-curtain.is-hidden {
+  display: none;
+}
+
+.intro-backdrop {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 42%, #fff7ea 0%, #fbe9ce 58%, #f3d5b2 100%);
+  opacity: 1;
+  transition: opacity 280ms ease;
+}
+
+.intro-backdrop.is-cleared {
+  opacity: 0;
+}
+
+#intro-rose-canvas {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* --- Image 1 Portal Stage --- */
+.portal-stage {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: visible;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #172a18;
+  will-change: transform;
+}
+
+/* Lush painterly rose garden backdrop extended seamlessly (-100% to +200%) */
+.garden-backdrop {
+  position: absolute;
+  top: -28%;
+  bottom: -28%;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  z-index: 1;
+  filter: saturate(1.05) brightness(0.94);
+}
+
+.garden-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: url('../assets/sprites/portal-garden-bg.jpg') center center / cover no-repeat;
+}
+
+.garden-panel-center {
+  left: -0.2%;
+  width: 100.4%;
+}
+
+.garden-panel-left {
+  left: -100%;
+  width: 100.3%;
+  transform: scaleX(-1);
+}
+
+.garden-panel-right {
+  left: 99.7%;
+  width: 100.3%;
+  transform: scaleX(-1);
+}
+
+.garden-vignette {
+  position: absolute;
+  inset: -28% -100%;
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(16, 32, 17, 0.14) 0%, rgba(12, 24, 13, 0.34) 100%),
+    linear-gradient(180deg, rgba(16, 30, 16, 0.22) 0%, transparent 24%, transparent 76%, rgba(10, 22, 11, 0.44) 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.rose-garden-layer {
+  position: absolute;
+  inset: -3%;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.portal-bokeh-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 12;
+}
+
+/* Ambient breathing painterly rose sprites */
+.garden-rose {
+  position: absolute;
+  transform-origin: center center;
+  will-change: transform;
+  filter: drop-shadow(0 8px 16px rgba(8, 18, 9, 0.45));
+  animation: roseBreathe var(--breathe-dur, 6.8s) ease-in-out var(--breathe-delay, 0s) infinite;
+}
+
+.garden-rose img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@keyframes roseBreathe {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) rotate(var(--rose-rot, 0deg)) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) rotate(var(--rose-rot, 0deg)) scale(1.055);
+  }
+}
+
+/* --- Three Equal-Sized Arched Doors Gallery --- */
+.doors-gallery {
+  position: relative;
+  z-index: 8;
+  width: min(92vw, 1140px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 3vw, 42px);
+  align-items: center;
+  justify-items: center;
+  padding: clamp(10px, 2vh, 24px) clamp(8px, 2vw, 24px);
+}
+
+.door-slot {
+  width: 100%;
+  max-width: 300px;
+  display: flex;
+  justify-content: center;
+  transition: opacity 600ms ease, filter 600ms ease;
+}
+
+/* Dim & softly blur non-selected doors while focusing on the chosen door */
+.portal-stage.is-focusing-door .door-slot:not(.is-selected-slot) {
+  opacity: 0.28;
+  filter: blur(1.5px);
+}
+
+.door-arch-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 630 / 960;
+  perspective: 1100px;
+  perspective-origin: 50% 50%;
+  filter: drop-shadow(0 20px 36px rgba(6, 14, 7, 0.62));
+}
+
+/* Radiant interior behind each door with intense glowing seam */
+.door-interior {
+  position: absolute;
+  inset: 0;
+  clip-path: url(#doorLeafClip);
+  background: radial-gradient(circle at 50% 48%, #ffffff 0%, #fffef9 58%, #f8ebd2 100%);
+  z-index: 1;
+  transition: box-shadow 500ms ease;
+}
+
+.door-arch-frame.is-door-active .door-interior {
+  box-shadow:
+    inset 0 0 36px 10px rgba(255, 255, 255, 0.98),
+    0 0 34px 10px rgba(255, 255, 255, 0.85);
+}
+
+/* Bright light spilling across the threshold floor as the door swings inward */
+.door-floor-spill {
+  position: absolute;
+  bottom: -2%;
+  left: 12%;
+  right: 12%;
+  height: 15%;
+  background: radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.96) 0%, rgba(255, 250, 236, 0.52) 50%, rgba(255, 250, 236, 0) 82%);
+  opacity: 0;
+  transform: scaleY(0.3);
+  transform-origin: top center;
+  transition: opacity 650ms ease, transform 900ms cubic-bezier(0.22, 0.75, 0.28, 1);
+  z-index: 6;
+  pointer-events: none;
+}
+
+.door-arch-frame.is-door-swinging .door-floor-spill {
+  opacity: 1;
+  transform: scaleY(1.2);
+}
+
+/* Bright white light bloom radiating from center of open doorway */
+.door-light-bloom {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: 52px;
+  height: 52px;
+  z-index: 9;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, rgba(255, 255, 255, 0.98) 44%, rgba(255, 255, 255, 0) 78%);
+  transform: translate(-50%, -50%) scale(0.15);
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: transform 740ms cubic-bezier(0.25, 0.55, 0.3, 1),
+              opacity 420ms ease;
+}
+
+.door-arch-frame.is-blooming .door-light-bloom {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(36);
+}
+
+/* Painterly door sprites: inner leaf swings inward in 3D while outer frame stays anchored */
+.door-sprite {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+}
+
+.door-sprite-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  mask: url(#doorFrameMask);
+  -webkit-mask: url(#doorFrameMask);
+}
+
+.door-leaf {
+  position: absolute;
+  inset: 0;
+  border: none;
+  padding: 0;
+  background: transparent;
+  z-index: 3;
+  transform-origin: 19% 50%;
+  transform-style: preserve-3d;
+  will-change: transform, filter;
+  cursor: default;
+  transition: transform 980ms cubic-bezier(0.22, 0.75, 0.28, 1),
+              filter 260ms ease;
+}
+
+/* Right door handle is on the left, so hinge is on the right jamb */
+.door-leaf-birthday {
+  transform-origin: 81% 50%;
+}
+
+.door-sprite-leaf {
+  clip-path: url(#doorLeafClip);
+}
+
+.door-leaf.is-unlocked {
+  cursor: pointer;
+}
+
+.door-leaf.is-unlocked:hover {
+  filter: brightness(1.06) drop-shadow(0 0 22px rgba(255, 236, 205, 0.32));
+}
+
+.door-leaf.is-unlocked:focus-visible {
+  outline: 2px solid rgba(255, 240, 210, 0.88);
+  outline-offset: 4px;
+}
+
+/* INWARD (-Z) 3D swing: left-hinged doors use +76deg, right-hinged door uses -76deg */
+.door-leaf.is-opening {
+  transform: rotateY(76deg);
+}
+
+.door-leaf-birthday.is-opening {
+  transform: rotateY(-76deg);
+}
+
+.heart-thorns-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 7;
+  pointer-events: none;
+}
+
+/* --- Storybook Countdown Clocks (Image 1 & Image 2) --- */
+.door-clock-wrap {
+  position: absolute;
+  left: 50%;
+  top: 41.5%;
+  width: 72%;
+  aspect-ratio: 280 / 190;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 6;
+}
+
+.clock-anniversary-wrap {
+  width: 72%;
+  top: 41.5%;
+  aspect-ratio: 280 / 190;
+}
+
+.clock-birthday-wrap {
+  width: 76%;
+  top: 43.2%;
+  aspect-ratio: 300 / 220;
+}
+
+.clock-ribbon-ornament,
+.clock-giftbox-ornament {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.digital-display {
+  position: absolute;
+  left: 50%;
+  top: 45.8%;
+  width: 61%;
+  height: 19.5%;
+  transform: translate(-50%, -50%);
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.2%;
+  padding: 0 2.5%;
+  overflow: hidden;
+}
+
+.clock-birthday-wrap .digital-display {
+  top: 48.2%;
+  width: 57%;
+  height: 19.5%;
+  transform: translate(-50%, -50%);
+}
+
+.clock-slot {
+  flex: 0 1 11.2%;
+  height: 78%;
+  aspect-ratio: 6 / 9;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.clock-anniversary-wrap .clock-slot {
+  aspect-ratio: 10 / 16;
+}
+
+.clock-colon {
+  flex: 0 1 3.6%;
+  height: 78%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.seven-seg-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 4.5px rgba(244, 140, 126, 0.72));
+}
+
+.pixel-digit-svg,
+.pixel-colon-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 4px rgba(248, 152, 188, 0.72));
+}
+
+.pixel-unlock-icon {
+  display: block;
+  width: 96%;
+  height: 96%;
+  animation: pixelPopIn 320ms cubic-bezier(0.22, 1.3, 0.36, 1) forwards;
+  filter: drop-shadow(0 0 5px rgba(255, 148, 190, 0.85));
+}
+
+@keyframes pixelPopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.16);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* --- Responsive Layout (Tablet & Mobile) --- */
+@media (max-width: 780px) {
+  .doors-gallery {
+    width: 96vw;
+    gap: 10px;
+    padding: 8px;
+  }
+
+  .clock-anniversary-wrap {
+    width: 74%;
+  }
+
+  .clock-birthday-wrap {
+    width: 78%;
+  }
+}
+
+@media (max-width: 520px) and (orientation: portrait) {
+  .doors-gallery {
+    width: 98vw;
+    gap: 6px;
+    padding: 4px;
+  }
+
+  .clock-anniversary-wrap {
+    width: 76%;
+  }
+
+  .clock-birthday-wrap {
+    width: 80%;
+  }
+}

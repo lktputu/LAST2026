@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giáng Sinh Ấm Áp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles/base.css" />
+  <link rel="stylesheet" href="../styles/christmas.css" />
+</head>
+<body>
+  <!-- Starts pure solid white to match portal flash, fades out over 500ms -->
+  <div id="white-transition-overlay" class="white-transition-overlay is-solid"></div>
+
+  <!-- Full-viewport Christmas Celebration Stage -->
+  <main id="christmas-stage" class="christmas-stage is-entering">
+    <!-- Deep starry sky visible during Video 2's spinning tree reveal -->
+    <div class="night-sky-base" aria-hidden="true">
+      <div id="twinkle-stars" class="twinkle-stars"></div>
+    </div>
+
+    <!-- Aspect-locked 16:9 Cover Layer for Image 2 Snowy Village + Pixel-Aligned Chimney Smoke & Lamp/Window Glows -->
+    <div class="village-layer" id="village-layer" aria-hidden="true">
+      <div class="village-cover-stage">
+        <img
+          src="../assets/sprites/christmas-village-bg.jpg"
+          alt=""
+          class="village-bg-img"
+          draggable="false"
+        />
+
+        <!-- Left Cottage Warm Window & Door Glows -->
+        <div class="warm-glow-spot glow-left-windows"></div>
+        <div class="warm-glow-spot glow-left-distant"></div>
+        <div class="warm-glow-spot glow-left-lamp"></div>
+        <div class="warm-glow-spot glow-left-pine"></div>
+
+        <!-- Right Cottage Warm Window & Door Glows -->
+        <div class="warm-glow-spot glow-right-windows"></div>
+        <div class="warm-glow-spot glow-right-distant"></div>
+        <div class="warm-glow-spot glow-right-lamp"></div>
+        <div class="warm-glow-spot glow-right-pine"></div>
+
+        <!-- Soft Faint White Chimney Smoke (Left & Right Foreground Cottages) -->
+        <div class="chimney-smoke-emitter smoke-left-chimney">
+          <span class="smoke-puff"></span>
+          <span class="smoke-puff"></span>
+          <span class="smoke-puff"></span>
+          <span class="smoke-puff"></span>
+          <span class="smoke-puff"></span>
+        </div>
+
+        <div class="chimney-smoke-emitter smoke-right-chimney">
+          <span class="smoke-puff"></span>
+          <span class="smoke-puff"></span>
+          <span class="smoke-puff"></span>
+          <span class="smoke-puff"></span>
+          <span class="smoke-puff"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Santa's Sleigh & Reindeer sprite (Image 4) flying left-to-right every 12s -->
+    <div id="santa-sleigh" class="santa-sleigh" aria-hidden="true">
+      <img
+        src="../assets/sprites/santa-sleigh.png"
+        alt=""
+        class="santa-img"
+        draggable="false"
+      />
+    </div>
+
+    <!-- Dedicated WebGL Canvas for True Image-Based 3D Rotating Pink Christmas Tree & Depth-Tested Lace Garlands -->
+    <canvas id="christmas-tree3d-canvas" class="christmas-tree3d-canvas" aria-hidden="true"></canvas>
+
+    <!-- Centerpiece Pink Sparkling Christmas Tree + Soft Puffy Heart + 2 Hanging Cards + 5 Pastel 3D Gift Boxes -->
+    <section class="tree-assembly" id="tree-assembly" aria-label="Cây thông Giáng Sinh hồng và quà tặng">
+      <!-- Soft ambient snow shadow beneath tree & gifts -->
+      <div class="tree-ground-shadow" aria-hidden="true"></div>
+
+      <!-- Glowing Faceted Pink-Crystal 5-Point Star Topper (Image 1 — Spins 360deg + Hops + Glitter burst every 3s) -->
+      <div id="tree-top-heart" class="tree-top-heart" aria-hidden="true">
+        <div class="top-heart-halo"></div>
+        <svg viewBox="0 0 100 100" class="top-heart-svg">
+          <defs>
+            <radialGradient id="starInnerGlow" cx="50%" cy="50%" r="55%">
+              <stop offset="0%" stop-color="#fff9fc" />
+              <stop offset="38%" stop-color="#ffc9de" />
+              <stop offset="78%" stop-color="#f28cb3" />
+              <stop offset="100%" stop-color="#d86896" />
+            </radialGradient>
+            <linearGradient id="facetLight" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="55%" stop-color="#ffdce9" />
+              <stop offset="100%" stop-color="#f7aec9" />
+            </linearGradient>
+            <linearGradient id="facetMid" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffc6dc" />
+              <stop offset="100%" stop-color="#e984ab" />
+            </linearGradient>
+            <linearGradient id="facetShade" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f29fbe" />
+              <stop offset="100%" stop-color="#cb648e" />
+            </linearGradient>
+            <filter id="crystalStarGlow" x="-45%" y="-45%" width="190%" height="190%">
+              <feGaussianBlur stdDeviation="3.8" result="glow" />
+              <feMerge>
+                <feMergeNode in="glow" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- Outer star points: (50,6) (91.8,36.4) (75.9,85.6) (24.1,85.6) (8.2,36.4) -->
+          <!-- Inner notches: (61.2,34.6) (68.1,55.9) (50,69) (31.9,55.9) (38.8,34.6) -->
+          <g filter="url(#crystalStarGlow)">
+            <!-- Soft crystal base -->
+            <polygon points="50,6 61.2,34.6 91.8,36.4 68.1,55.9 75.9,85.6 50,69 24.1,85.6 31.9,55.9 8.2,36.4 38.8,34.6" fill="url(#starInnerGlow)" />
+            <!-- 10 alternating faceted triangular crystal planes meeting at center (50,50) -->
+            <polygon points="50,50 50,6 38.8,34.6" fill="url(#facetLight)" />
+            <polygon points="50,50 50,6 61.2,34.6" fill="url(#facetMid)" />
+            <polygon points="50,50 61.2,34.6 91.8,36.4" fill="url(#facetLight)" />
+            <polygon points="50,50 91.8,36.4 68.1,55.9" fill="url(#facetShade)" />
+            <polygon points="50,50 68.1,55.9 75.9,85.6" fill="url(#facetMid)" />
+            <polygon points="50,50 75.9,85.6 50,69" fill="url(#facetShade)" />
+            <polygon points="50,50 50,69 24.1,85.6" fill="url(#facetMid)" />
+            <polygon points="50,50 24.1,85.6 31.9,55.9" fill="url(#facetShade)" />
+            <polygon points="50,50 31.9,55.9 8.2,36.4" fill="url(#facetMid)" />
+            <polygon points="50,50 8.2,36.4 38.8,34.6" fill="url(#facetLight)" />
+            <!-- Luminous crystal ridge highlights & crisp outer rim -->
+            <g stroke="#fff5f9" stroke-width="1.15" stroke-linejoin="round" fill="none" opacity="0.9">
+              <polygon points="50,6 61.2,34.6 91.8,36.4 68.1,55.9 75.9,85.6 50,69 24.1,85.6 31.9,55.9 8.2,36.4 38.8,34.6" />
+              <line x1="50" y1="50" x2="50" y2="6" />
+              <line x1="50" y1="50" x2="91.8" y2="36.4" />
+              <line x1="50" y1="50" x2="75.9" y2="85.6" />
+              <line x1="50" y1="50" x2="24.1" y2="85.6" />
+              <line x1="50" y1="50" x2="8.2" y2="36.4" />
+            </g>
+            <!-- Central radiant crystal core & glitter micro-dots -->
+            <circle cx="50" cy="49" r="7.5" fill="#ffffff" opacity="0.62" />
+            <g fill="#ffffff">
+              <circle cx="50" cy="18" r="1.2" opacity="0.9" />
+              <circle cx="44" cy="36" r="1.0" opacity="0.8" />
+              <circle cx="58" cy="42" r="1.1" opacity="0.85" />
+              <circle cx="72" cy="41" r="1.0" opacity="0.75" />
+              <circle cx="31" cy="43" r="1.1" opacity="0.8" />
+              <circle cx="64" cy="64" r="0.95" opacity="0.75" />
+              <circle cx="36" cy="66" r="1.0" opacity="0.78" />
+              <circle cx="50" cy="59" r="1.2" opacity="0.82" />
+              <circle cx="48" cy="28" r="0.85" opacity="0.7" />
+              <circle cx="61" cy="53" r="0.9" opacity="0.72" />
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Painterly Pink Sparkling Christmas Tree (Cross-fades in cleanly as 3D spinning tree settles) -->
+      <div class="pink-tree-wrapper" id="pink-tree-wrapper">
+        <img
+          src="../assets/sprites/pink-tree.png"
+          alt=""
+          class="pink-tree-img"
+          id="pink-tree-img"
+          draggable="false"
+        />
+
+        <!-- Two Interactive Envelope Hotspots aligned directly over Image 1's painted satin-bow envelopes -->
+        <button
+          type="button"
+          class="hanging-card hanging-card-1"
+          data-card="1"
+          aria-label="Mở thiệp Giáng Sinh thứ 4 bên nhau"
+        >
+          <span class="card-shimmer-ring" aria-hidden="true"></span>
+        </button>
+
+        <button
+          type="button"
+          class="hanging-card hanging-card-2"
+          data-card="2"
+          aria-label="Mở thiệp mời hẹn hò tối 24/12"
+        >
+          <span class="card-shimmer-ring" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <!-- 5 Staggered 3D Three-Quarter Pastel Gift Boxes (Image 1 Layout & UI — No Lanterns) -->
+      <div class="tree-gifts-cluster" id="tree-gifts-row">
+
+        <!-- Gift 1: Far-left foreground blush-pink box, angled 3/4 right -->
+        <button type="button" class="gift-box-btn gift-slot-1" data-gift="1" aria-label="Mở hộp quà số 1">
+          <svg viewBox="0 0 120 116" class="gift-3d-svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="g1Side" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#c98e98" />
+                <stop offset="100%" stop-color="#dba1ab" />
+              </linearGradient>
+              <linearGradient id="g1Front" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f8cfd6" />
+                <stop offset="100%" stop-color="#e9b2bc" />
+              </linearGradient>
+              <linearGradient id="g1Top" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ffe7eb" />
+                <stop offset="100%" stop-color="#f4c7cf" />
+              </linearGradient>
+              <linearGradient id="g1Rib" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ebbac4" />
+                <stop offset="50%" stop-color="#cf929e" />
+                <stop offset="100%" stop-color="#b47481" />
+              </linearGradient>
+            </defs>
+            <!-- Soft snow contact shadow -->
+            <ellipse cx="60" cy="103" rx="50" ry="9" fill="rgba(118,136,166,0.34)" />
+            <!-- Left side & front body -->
+            <polygon points="16,47 42,58 42,102 16,89" fill="url(#g1Side)" />
+            <polygon points="42,58 104,48 104,92 42,102" fill="url(#g1Front)" />
+            <!-- Vertical ribbons on side & front -->
+            <polygon points="26,51.5 32.5,54.2 32.5,97.2 26,94" fill="url(#g1Rib)" />
+            <polygon points="69,53.6 77.5,52.2 77.5,96.2 69,97.6" fill="url(#g1Rib)" />
+            <!-- Overhanging 3D lid -->
+            <polygon points="12,38 74,29 108,40 42,51" fill="url(#g1Top)" />
+            <polygon points="12,38 42,51 42,61 12,48" fill="#d599a3" />
+            <polygon points="42,51 108,40 108,50 42,61" fill="#f2c0c9" />
+            <!-- Lid ribbons -->
+            <polygon points="23,42.8 30.5,46 30.5,56 23,52.8" fill="url(#g1Rib)" />
+            <polygon points="68,46.7 77.5,45.2 77.5,55.2 68,56.7" fill="url(#g1Rib)" />
+            <polygon points="39,34 48.5,32.6 80,44.2 70,45.8" fill="url(#g1Rib)" opacity="0.92" />
+            <polygon points="22.5,42.5 89,33.5 96,36 30.5,45.8" fill="url(#g1Rib)" opacity="0.95" />
+            <!-- Lush multi-loop satin bow on top -->
+            <path d="M58,39 C44,18 28,26 42,37 C48,41 54,41 58,39 Z" fill="url(#g1Rib)" />
+            <path d="M60,39 C74,18 90,26 76,37 C70,41 64,41 60,39 Z" fill="url(#g1Rib)" />
+            <path d="M57,38 C48,24 38,30 48,37 Z" fill="#f7dae0" opacity="0.65" />
+            <path d="M61,38 C70,24 80,30 70,37 Z" fill="#f7dae0" opacity="0.65" />
+            <path d="M57,41 C50,48 42,52 37,56 L42,56 L43,60 C49,54 55,48 59,42 Z" fill="url(#g1Rib)" />
+            <path d="M62,41 C69,48 77,52 82,56 L77,56 L76,60 C70,54 64,48 60,42 Z" fill="url(#g1Rib)" />
+            <ellipse cx="59" cy="39" rx="6" ry="4.5" fill="#d99eaa" />
+          </svg>
+        </button>
+
+        <!-- Gift 2: Back-left midground peach-cream box tucked behind gift 1 & 3 -->
+        <button type="button" class="gift-box-btn gift-slot-2" data-gift="2" aria-label="Mở hộp quà số 2">
+          <svg viewBox="0 0 112 108" class="gift-3d-svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="g2Side" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#c99d97" />
+                <stop offset="100%" stop-color="#dfb2ab" />
+              </linearGradient>
+              <linearGradient id="g2Front" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fae0da" />
+                <stop offset="100%" stop-color="#ecc2ba" />
+              </linearGradient>
+              <linearGradient id="g2Top" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fff0ec" />
+                <stop offset="100%" stop-color="#f6d5ce" />
+              </linearGradient>
+              <linearGradient id="g2Rib" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#e8b8c0" />
+                <stop offset="50%" stop-color="#ca8c96" />
+                <stop offset="100%" stop-color="#ae6f79" />
+              </linearGradient>
+            </defs>
+            <ellipse cx="56" cy="96" rx="44" ry="8" fill="rgba(118,136,166,0.28)" />
+            <polygon points="16,42 40,51 40,94 16,83" fill="url(#g2Side)" />
+            <polygon points="40,51 96,43 96,86 40,94" fill="url(#g2Front)" />
+            <polygon points="25,45.5 31,47.8 31,89.8 25,87" fill="url(#g2Rib)" />
+            <polygon points="65,47.5 72.5,46.4 72.5,89.4 65,90.5" fill="url(#g2Rib)" />
+            <polygon points="12,34 69,26 100,36 40,45" fill="url(#g2Top)" />
+            <polygon points="12,34 40,45 40,54 12,43" fill="#d7a7a1" />
+            <polygon points="40,45 100,36 100,45 40,54" fill="#f3cdc6" />
+            <polygon points="22.5,38 29,40.7 29,49.7 22.5,47" fill="url(#g2Rib)" />
+            <polygon points="64.5,41.4 72.5,40.2 72.5,49.2 64.5,50.4" fill="url(#g2Rib)" />
+            <polygon points="36,30.5 44.5,29.3 73,39.5 64,41" fill="url(#g2Rib)" opacity="0.92" />
+            <polygon points="22,37.8 83,30 89,32 29,40.5" fill="url(#g2Rib)" opacity="0.95" />
+            <path d="M55,34 C43,16 30,22 41,33 C46,36 51,36 55,34 Z" fill="url(#g2Rib)" />
+            <path d="M57,34 C69,16 82,22 71,33 C66,36 61,36 57,34 Z" fill="url(#g2Rib)" />
+            <ellipse cx="56" cy="34" rx="5.2" ry="3.8" fill="#d498a2" />
+          </svg>
+        </button>
+
+        <!-- Gift 3: Front-left signature pearl-cream square box with FRONT-FACING satin ribbon cross & bow (Image 1 focal box) -->
+        <button type="button" class="gift-box-btn gift-slot-3" data-gift="3" aria-label="Mở hộp quà số 3">
+          <svg viewBox="0 0 124 122" class="gift-3d-svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="g3Side" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#d1b2aa" />
+                <stop offset="100%" stop-color="#e4c7bf" />
+              </linearGradient>
+              <linearGradient id="g3Front" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fff0ea" />
+                <stop offset="65%" stop-color="#f7dcd4" />
+                <stop offset="100%" stop-color="#eac4bb" />
+              </linearGradient>
+              <linearGradient id="g3Top" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fff8f5" />
+                <stop offset="100%" stop-color="#f6ddd5" />
+              </linearGradient>
+              <linearGradient id="g3Rib" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#e6acb5" />
+                <stop offset="50%" stop-color="#c98490" />
+                <stop offset="100%" stop-color="#ad6672" />
+              </linearGradient>
+            </defs>
+            <ellipse cx="62" cy="109" rx="51" ry="9" fill="rgba(110,128,158,0.38)" />
+            <!-- Narrow left 3D side + wide upright front face -->
+            <polygon points="15,24 31,32 31,106 15,96" fill="url(#g3Side)" />
+            <polygon points="31,32 108,24 108,98 31,106" fill="url(#g3Front)" />
+            <polygon points="15,24 91,17 108,24 31,32" fill="url(#g3Top)" />
+            <!-- Subtle pearl sheen dots on cream wrap -->
+            <g fill="rgba(255,255,255,0.58)">
+              <circle cx="46" cy="46" r="1.4" />
+              <circle cx="94" cy="42" r="1.3" />
+              <circle cx="43" cy="86" r="1.2" />
+              <circle cx="95" cy="84" r="1.4" />
+              <circle cx="56" cy="96" r="1.1" />
+              <circle cx="88" cy="92" r="1.2" />
+            </g>
+            <!-- Cross satin ribbons centered on the FRONT face (signature Image 1 detail!) -->
+            <polygon points="65,28.5 74,27.5 74,101.5 65,102.5" fill="url(#g3Rib)" />
+            <polygon points="31,64 108,56 108,65 31,73" fill="url(#g3Rib)" />
+            <polygon points="15,56 31,64 31,73 15,65" fill="#bc7a86" />
+            <!-- Plump multi-loop front-facing satin bow & draping tails -->
+            <path d="M67,65 C55,78 46,90 42,99 L48,96 L52,102 C56,90 62,77 70,67 Z" fill="url(#g3Rib)" />
+            <path d="M72,65 C83,77 90,89 94,98 L88,95 L85,101 C81,89 75,77 69,67 Z" fill="url(#g3Rib)" />
+            <path d="M69,63 C50,40 35,51 47,66 C53,73 63,70 69,65 Z" fill="url(#g3Rib)" />
+            <path d="M70,63 C89,38 104,49 92,64 C86,71 76,69 70,65 Z" fill="url(#g3Rib)" />
+            <path d="M69,62 C55,48 45,56 54,65 Z" fill="#f9d8de" opacity="0.6" />
+            <path d="M70,62 C84,47 94,55 85,64 Z" fill="#f9d8de" opacity="0.6" />
+            <ellipse cx="69.5" cy="64" rx="7" ry="6.2" fill="#d996a1" />
+            <ellipse cx="68" cy="62" rx="3" ry="1.8" fill="rgba(255,255,255,0.58)" />
+          </svg>
+        </button>
+
+        <!-- Gift 4: Front-center compact dusty-pink box in front of trunk -->
+        <button type="button" class="gift-box-btn gift-slot-4" data-gift="4" aria-label="Mở hộp quà số 4">
+          <svg viewBox="0 0 112 108" class="gift-3d-svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="g4Side" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#c48a96" />
+                <stop offset="100%" stop-color="#d79ca8" />
+              </linearGradient>
+              <linearGradient id="g4Front" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f6c8d1" />
+                <stop offset="100%" stop-color="#e5abb6" />
+              </linearGradient>
+              <linearGradient id="g4Top" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ffe4ea" />
+                <stop offset="100%" stop-color="#f1c1ca" />
+              </linearGradient>
+              <linearGradient id="g4Rib" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ebb4c0" />
+                <stop offset="50%" stop-color="#cb8a98" />
+                <stop offset="100%" stop-color="#ad6b79" />
+              </linearGradient>
+            </defs>
+            <ellipse cx="56" cy="96" rx="45" ry="8" fill="rgba(110,128,158,0.36)" />
+            <polygon points="15,43 42,53 42,95 15,83" fill="url(#g4Side)" />
+            <polygon points="42,53 97,44 97,86 42,95" fill="url(#g4Front)" />
+            <polygon points="25,46.7 31.5,49 31.5,90.4 25,87.5" fill="url(#g4Rib)" />
+            <polygon points="66,49 74,47.7 74,89.7 66,91" fill="url(#g4Rib)" />
+            <polygon points="11,34 69,26 101,36 42,46" fill="url(#g4Top)" />
+            <polygon points="11,34 42,46 42,56 11,44" fill="#ce939f" />
+            <polygon points="42,46 101,36 101,46 42,56" fill="#efbcc6" />
+            <polygon points="22.5,38.4 29.5,41.1 29.5,51.1 22.5,48.4" fill="url(#g4Rib)" />
+            <polygon points="66,42 74,40.6 74,50.6 66,52" fill="url(#g4Rib)" />
+            <polygon points="36.5,30.5 45,29.3 74.5,40.2 65.5,41.7" fill="url(#g4Rib)" opacity="0.92" />
+            <polygon points="22,38.2 84,30.5 90,32.5 29.5,40.9" fill="url(#g4Rib)" opacity="0.95" />
+            <!-- Plush bow on top -->
+            <path d="M56,35 C43,15 28,22 40,34 C46,37 52,37 56,35 Z" fill="url(#g4Rib)" />
+            <path d="M58,35 C71,15 86,22 74,34 C68,37 62,37 58,35 Z" fill="url(#g4Rib)" />
+            <path d="M55,34 C47,22 39,27 47,33 Z" fill="#fae0e6" opacity="0.62" />
+            <path d="M59,34 C67,22 75,27 67,33 Z" fill="#fae0e6" opacity="0.62" />
+            <ellipse cx="57" cy="35" rx="5.5" ry="4" fill="#d89aa7" />
+          </svg>
+        </button>
+
+        <!-- Gift 5: Right foreground blush-peach box with warm champagne-bronze GOLD ribbons & bow -->
+        <button type="button" class="gift-box-btn gift-slot-5" data-gift="5" aria-label="Mở hộp quà số 5">
+          <svg viewBox="0 0 124 118" class="gift-3d-svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="g5Front" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f9d2cf" />
+                <stop offset="100%" stop-color="#ebb7b3" />
+              </linearGradient>
+              <linearGradient id="g5Side" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#d7a29e" />
+                <stop offset="100%" stop-color="#c38e8a" />
+              </linearGradient>
+              <linearGradient id="g5Top" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ffe7e4" />
+                <stop offset="100%" stop-color="#f4c7c3" />
+              </linearGradient>
+              <linearGradient id="g5Gold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f5dcad" />
+                <stop offset="48%" stop-color="#d4ad75" />
+                <stop offset="100%" stop-color="#ad834c" />
+              </linearGradient>
+            </defs>
+            <ellipse cx="62" cy="105" rx="51" ry="9" fill="rgba(110,128,158,0.35)" />
+            <!-- Angled 3/4 left: wide front on left, shaded side on right -->
+            <polygon points="16,46 80,58 80,103 16,90" fill="url(#g5Front)" />
+            <polygon points="80,58 108,45 108,90 80,103" fill="url(#g5Side)" />
+            <!-- Vertical gold ribbons -->
+            <polygon points="43,51 52,52.7 52,97.5 43,95.7" fill="url(#g5Gold)" />
+            <polygon points="91,52.8 97.5,49.8 97.5,94.8 91,97.8" fill="url(#g5Gold)" />
+            <!-- Overhanging 3D lid -->
+            <polygon points="12,37 46,27 112,37 80,50" fill="url(#g5Top)" />
+            <polygon points="12,37 80,50 80,60 12,47" fill="#f3c4c0" />
+            <polygon points="80,50 112,37 112,47 80,60" fill="#cf9c98" />
+            <!-- Lid gold ribbons -->
+            <polygon points="42.5,42.8 52,44.6 52,54.6 42.5,52.8" fill="url(#g5Gold)" />
+            <polygon points="91.5,45.5 98,42.9 98,52.9 91.5,55.5" fill="url(#g5Gold)" />
+            <polygon points="75,31.3 84.5,32.7 52,44.5 42.5,42.7" fill="url(#g5Gold)" opacity="0.92" />
+            <polygon points="28,32.3 36,30 98.5,42.7 91.5,45.4" fill="url(#g5Gold)" opacity="0.95" />
+            <!-- Plump champagne-gold satin bow on top -->
+            <path d="M62,38 C48,16 32,24 46,36 C52,40 58,40 62,38 Z" fill="url(#g5Gold)" />
+            <path d="M64,38 C78,16 94,24 80,36 C74,40 68,40 64,38 Z" fill="url(#g5Gold)" />
+            <path d="M61,37 C52,23 42,28 52,36 Z" fill="#fff0cd" opacity="0.65" />
+            <path d="M65,37 C74,23 84,28 74,36 Z" fill="#fff0cd" opacity="0.65" />
+            <path d="M60,40 C53,48 45,52 40,56 L45,56 L46,60 C52,54 58,48 62,41 Z" fill="url(#g5Gold)" />
+            <path d="M65,40 C72,48 80,52 85,56 L80,56 L79,60 C73,54 67,48 63,41 Z" fill="url(#g5Gold)" />
+            <ellipse cx="63" cy="38" rx="6.2" ry="4.5" fill="#d9b37a" />
+          </svg>
+        </button>
+
+      </div>
+    </section>
+
+    <!-- Full-screen Canvas for Video 2 Spinning 3D Tree, Snowfall, Top-Heart Glitter & Santa Trail -->
+    <canvas id="christmas-fx-canvas" class="christmas-fx-canvas" aria-hidden="true"></canvas>
+
+    <!-- Minimal unobtrusive corner icon controls (Audio toggle & Back to Portal) -->
+    <button
+      type="button"
+      id="audio-toggle-btn"
+      class="minimal-icon-btn audio-toggle-btn"
+      aria-label="Phát hoặc tạm dừng nhạc nền"
+    >
+      <svg id="audio-icon-play" viewBox="0 0 24 24">
+        <path d="M9 18V5l12-2v13" />
+        <circle cx="6" cy="18" r="3" />
+        <circle cx="18" cy="16" r="3" />
+      </svg>
+      <svg id="audio-icon-pause" viewBox="0 0 24 24" style="display: none;">
+        <rect x="6" y="4" width="4" height="16" rx="1" />
+        <rect x="14" y="4" width="4" height="16" rx="1" />
+      </svg>
+    </button>
+
+    <a
+      href="../index.html"
+      class="minimal-icon-btn portal-back-btn"
+      aria-label="Quay lại khu vườn ba cánh cửa"
+    >
+      <svg viewBox="0 0 24 24">
+        <path d="M15 18l-6-6 6-6" />
+      </svg>
+    </a>
+  </main>
+
+  <!-- Centered Interactive Gift Box Stage Modal -->
+  <div id="gift-modal" class="scene-modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="scene-modal-backdrop" id="gift-modal-backdrop"></div>
+    <div class="gift-stage-dialog">
+      <button type="button" id="gift-modal-close" class="modal-close-btn" aria-label="Đóng hộp quà">
+        <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12" /></svg>
+      </button>
+
+      <!-- Warm golden glow emerging from inside the opened box -->
+      <div class="gift-inner-aura" aria-hidden="true"></div>
+
+      <!-- Rising Framed Photo/Sticker from inside the opened gift box -->
+      <div class="gift-photo-riser" id="gift-photo-riser">
+        <div class="gift-photo-frame" id="gift-photo-frame"></div>
+      </div>
+
+      <!-- Clickable Centered 3D-Styled Pastel Satin Gift Box -->
+      <button type="button" id="active-gift-box" class="active-gift-box" aria-label="Chạm để mở nắp hộp quà">
+        <div class="active-gift-lid">
+          <div class="active-gift-bow">
+            <span class="bow-loop-back bow-left"></span>
+            <span class="bow-loop-back bow-right"></span>
+            <span class="bow-loop-front bow-left"></span>
+            <span class="bow-loop-front bow-right"></span>
+            <span class="bow-knot"></span>
+          </div>
+          <span class="active-ribbon-h"></span>
+        </div>
+        <div class="active-gift-body">
+          <span class="active-ribbon-v"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+
+  <!-- Centered Greeting Card Modal (STRICTLY TEXT ONLY — NO stickers, NO emojis, NO icons) -->
+  <div id="card-modal" class="scene-modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="scene-modal-backdrop" id="card-modal-backdrop"></div>
+    <article class="letter-card-dialog" id="letter-card-dialog">
+      <button type="button" id="card-modal-close" class="modal-close-btn" aria-label="Đóng thiệp">
+        <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12" /></svg>
+      </button>
+      <div class="letter-paper">
+        <h2 class="letter-heading" id="letter-heading"></h2>
+        <div class="letter-body" id="letter-body"></div>
+        <p class="letter-signature" id="letter-signature"></p>
+      </div>
+    </article>
+  </div>
+
+  <script src="../scripts/transition.js"></script>
+  <script src="../scripts/audio.js"></script>
+  <script src="../scripts/tree3d-asset.js"></script>
+  <script src="../scripts/christmas.js"></script>
+</body>
+</html>

@@ -1,0 +1,770 @@
+/* Page 2: Christmas Celebration (Video 2 Spinning Tree Intro & Image 2 Painterly Scene) */
+
+body {
+  background: #091426;
+}
+
+.christmas-stage {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: linear-gradient(180deg, #071122 0%, #0e1e38 52%, #193256 100%);
+}
+
+/* --- Deep Starry Sky Base (Visible immediately during Video 2 spinning tree intro) --- */
+.night-sky-base {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.twinkle-stars {
+  position: absolute;
+  inset: 0;
+}
+
+.sky-star {
+  position: absolute;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 6px rgba(225, 240, 255, 0.85);
+  animation: starTwinkle var(--twinkle-dur, 4s) ease-in-out var(--twinkle-delay, 0s) infinite;
+}
+
+@keyframes starTwinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.22);
+  }
+}
+
+/* --- Aspect-Locked 16:9 Cover Layer for Snowy Village + Aligned Chimney Smoke & Glows --- */
+.village-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 1500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.christmas-stage.is-entering .village-layer {
+  opacity: 0;
+}
+
+.village-cover-stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100vw, 177.78dvh);
+  height: max(100dvh, 56.25vw);
+  transform: translate(-50%, -50%);
+}
+
+.village-bg-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Subtle warm pulsing glow overlays pinned over cottage windows & vintage street lamps */
+.warm-glow-spot {
+  position: absolute;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  mix-blend-mode: screen;
+  background: radial-gradient(circle, rgba(255, 224, 150, 0.56) 0%, rgba(255, 194, 108, 0.22) 45%, rgba(255, 180, 90, 0) 74%);
+  animation: warmLightPulse var(--pulse-dur, 4s) ease-in-out var(--pulse-delay, 0s) infinite;
+}
+
+.glow-left-windows { left: 17.5%; top: 67.5%; width: 12%; height: 15%; --pulse-dur: 4.3s; }
+.glow-left-distant { left: 29.8%; top: 68.5%; width: 6.5%; height: 9%; --pulse-dur: 3.7s; --pulse-delay: -1.1s; }
+.glow-left-lamp { left: 15.6%; top: 80.5%; width: 5.5%; height: 9%; --pulse-dur: 3.2s; --pulse-delay: -0.6s; }
+.glow-left-pine { left: 9.2%; top: 76.5%; width: 9%; height: 16%; --pulse-dur: 4.8s; --pulse-delay: -2.2s; }
+.glow-right-windows { left: 83.2%; top: 68.5%; width: 12%; height: 15%; --pulse-dur: 4.1s; --pulse-delay: -1.6s; }
+.glow-right-distant { left: 71.5%; top: 69%; width: 6.5%; height: 9%; --pulse-dur: 3.9s; --pulse-delay: -0.4s; }
+.glow-right-lamp { left: 85.2%; top: 81%; width: 5.5%; height: 9%; --pulse-dur: 3.4s; --pulse-delay: -1.9s; }
+.glow-right-pine { left: 91.5%; top: 76.5%; width: 9%; height: 16%; --pulse-dur: 4.6s; --pulse-delay: -0.9s; }
+
+@keyframes warmLightPulse {
+  0%,
+  100% {
+    opacity: 0.48;
+    transform: translate(-50%, -50%) scale(0.96);
+  }
+  50% {
+    opacity: 0.96;
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+}
+
+/* Soft faint white chimney smoke wisps drifting gently upward */
+.chimney-smoke-emitter {
+  position: absolute;
+  width: 3.2%;
+  height: 10%;
+  transform: translate(-50%, -100%);
+}
+
+.smoke-left-chimney { left: 15.2%; top: 56%; }
+.smoke-right-chimney { left: 86.7%; top: 56.5%; }
+
+.smoke-puff {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(240, 247, 255, 0.36) 0%, rgba(240, 247, 255, 0.12) 48%, rgba(240, 247, 255, 0) 74%);
+  filter: blur(2px);
+  opacity: 0;
+  animation: chimneySmokeDrift 5.4s ease-out infinite;
+}
+
+.smoke-puff:nth-child(2) { animation-delay: 1.08s; }
+.smoke-puff:nth-child(3) { animation-delay: 2.16s; }
+.smoke-puff:nth-child(4) { animation-delay: 3.24s; }
+.smoke-puff:nth-child(5) { animation-delay: 4.32s; }
+
+@keyframes chimneySmokeDrift {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 6px) scale(0.6);
+  }
+  18% {
+    opacity: 0.42;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + 18px), -76px) scale(2.8);
+  }
+}
+
+/* --- Santa's Sleigh Sprite (Image 4) --- */
+.santa-sleigh {
+  position: absolute;
+  top: 15%;
+  left: -24%;
+  width: clamp(145px, 17vw, 245px);
+  z-index: 8;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.santa-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter:
+    drop-shadow(0 6px 14px rgba(10, 20, 42, 0.45))
+    drop-shadow(0 0 10px rgba(255, 224, 168, 0.25));
+}
+
+/* --- Centerpiece Pink Tree Assembly --- */
+.tree-assembly {
+  position: absolute;
+  left: 50%;
+  bottom: 4.5dvh;
+  width: clamp(270px, min(46vw, 60dvh), 440px);
+  aspect-ratio: 380 / 500;
+  transform: translateX(-50%);
+  z-index: 10;
+}
+
+.tree-ground-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 0.5%;
+  width: 104%;
+  height: 13%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(106, 124, 164, 0.4) 0%, rgba(160, 180, 215, 0) 74%);
+  pointer-events: none;
+  transition: opacity 1000ms ease;
+}
+
+.christmas-stage.is-entering .tree-ground-shadow {
+  opacity: 0;
+}
+
+.pink-tree-wrapper {
+  position: absolute;
+  left: 2%;
+  right: 2%;
+  top: 8.5%;
+  bottom: 5.5%;
+  opacity: 0;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.pink-tree-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 32px rgba(255, 152, 202, 0.26));
+}
+
+/* --- Glowing Faceted Pink-Crystal 5-Point Star Topper (Image 1) --- */
+.tree-top-heart {
+  position: absolute;
+  left: 50%;
+  top: -3.6%;
+  width: 19%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, 0);
+  z-index: 18;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.tree-top-heart.is-ignited {
+  opacity: 1;
+}
+
+.top-heart-halo {
+  position: absolute;
+  inset: -62%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 198, 224, 0.76) 0%, rgba(255, 134, 186, 0.30) 44%, rgba(255, 134, 186, 0) 74%);
+  animation: heartHaloBeat 2.5s ease-in-out infinite;
+}
+
+@keyframes heartHaloBeat {
+  0%,
+  100% {
+    transform: scale(0.94);
+    opacity: 0.84;
+  }
+  50% {
+    transform: scale(1.16);
+    opacity: 1;
+  }
+}
+
+.top-heart-svg {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 12px rgba(255, 152, 198, 0.86));
+  will-change: transform;
+}
+
+.tree-top-heart.is-hopping .top-heart-svg {
+  animation: topHeartSpinHop 920ms cubic-bezier(0.28, 0.84, 0.42, 1);
+}
+
+@keyframes topHeartSpinHop {
+  0% {
+    transform: translateY(0) rotateY(0deg) scale(1);
+  }
+  42% {
+    transform: translateY(-16px) rotateY(190deg) scale(1.16);
+  }
+  100% {
+    transform: translateY(0) rotateY(360deg) scale(1);
+  }
+}
+
+/* --- Two Seamless Interactive Hotspots aligned directly over Image 1's painted satin-bow envelopes --- */
+.hanging-card {
+  position: absolute;
+  width: 16.4%;
+  aspect-ratio: 104 / 64;
+  border: none;
+  padding: 0;
+  border-radius: 5px;
+  background: transparent;
+  cursor: pointer;
+  z-index: 15;
+  will-change: transform, opacity, box-shadow;
+  transition: transform 240ms ease, box-shadow 260ms ease, opacity 700ms ease;
+}
+
+.christmas-stage.is-entering .hanging-card {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hanging-card-1 {
+  left: 32.7%;
+  top: 31.3%;
+  transform: rotate(14deg);
+}
+
+.hanging-card-2 {
+  left: 62.2%;
+  top: 58.3%;
+  transform: rotate(-12deg);
+}
+
+.card-shimmer-ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 7px;
+  border: 1.5px solid rgba(255, 224, 238, 0.45);
+  box-shadow:
+    0 0 12px rgba(255, 198, 224, 0.36),
+    inset 0 0 10px rgba(255, 232, 242, 0.16);
+  opacity: 0.55;
+  pointer-events: none;
+  animation: envelopePulse 3.2s ease-in-out infinite;
+}
+
+.hanging-card-2 .card-shimmer-ring {
+  animation-delay: -1.6s;
+}
+
+@keyframes envelopePulse {
+  0%,
+  100% {
+    opacity: 0.28;
+    box-shadow:
+      0 0 8px rgba(255, 198, 224, 0.22),
+      inset 0 0 6px rgba(255, 232, 242, 0.08);
+  }
+  50% {
+    opacity: 0.85;
+    box-shadow:
+      0 0 18px rgba(255, 212, 232, 0.68),
+      inset 0 0 14px rgba(255, 240, 246, 0.32);
+  }
+}
+
+.hanging-card:hover .card-shimmer-ring {
+  animation: none;
+  opacity: 1;
+  border-color: rgba(255, 242, 248, 0.92);
+  box-shadow:
+    0 0 22px rgba(255, 214, 234, 0.88),
+    inset 0 0 16px rgba(255, 245, 250, 0.42);
+}
+
+.hanging-card-1:hover {
+  transform: rotate(11deg) scale(1.09);
+}
+
+.hanging-card-2:hover {
+  transform: rotate(-9deg) scale(1.09);
+}
+
+/* --- 5 Staggered 3D Three-Quarter Pastel Gift Boxes (Image 1 Layout, No Lanterns) --- */
+.tree-gifts-cluster {
+  position: absolute;
+  left: -14%;
+  right: -14%;
+  bottom: -1%;
+  height: 27%;
+  z-index: 16;
+  pointer-events: none;
+  transition: opacity 900ms ease;
+}
+
+.christmas-stage.is-entering .tree-gifts-cluster {
+  opacity: 0;
+}
+
+.gift-box-btn {
+  position: absolute;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  pointer-events: all;
+  transform-origin: center bottom;
+  transition: transform 260ms cubic-bezier(0.22, 1.3, 0.36, 1), filter 260ms ease;
+  filter: drop-shadow(0 8px 14px rgba(42, 54, 84, 0.28));
+}
+
+.christmas-stage.is-entering .gift-box-btn {
+  pointer-events: none;
+}
+
+.gift-3d-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.gift-box-btn:hover {
+  transform: translateY(-7px) scale(1.07);
+  filter: drop-shadow(0 12px 22px rgba(255, 206, 224, 0.65));
+  z-index: 30;
+}
+
+.gift-box-btn:active {
+  transform: translateY(-2px) scale(0.98);
+}
+
+/* Exact staggered 3D cluster positions matching Image 1 without lanterns */
+.gift-slot-1 { left: 1%; bottom: 13%; width: 23%; z-index: 17; }
+.gift-slot-2 { left: 18%; bottom: 26%; width: 20%; z-index: 14; }
+.gift-slot-3 { left: 25%; bottom: 3%; width: 23%; z-index: 19; }
+.gift-slot-4 { left: 49%; bottom: 2%; width: 21%; z-index: 20; }
+.gift-slot-5 { left: 71%; bottom: 10%; width: 24%; z-index: 18; }
+
+/* --- Dedicated WebGL Layer for True Image-Based 3D Rotating Tree & Lace Garlands --- */
+.christmas-tree3d-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9;
+  will-change: opacity;
+}
+
+/* --- Canvas FX Layer --- */
+.christmas-fx-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.audio-toggle-btn { right: 18px; bottom: 18px; }
+.portal-back-btn { left: 18px; bottom: 18px; text-decoration: none; }
+
+/* --- Modals (Gift Focus + Greeting Letter) --- */
+.scene-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 300ms ease;
+}
+
+.scene-modal.is-open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.scene-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 12, 26, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  z-index: 30;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(24, 34, 56, 0.92);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  transition: transform 200ms ease, background 200ms ease;
+}
+
+.modal-close-btn:hover {
+  transform: scale(1.1);
+  background: rgba(45, 60, 92, 0.95);
+}
+
+.modal-close-btn svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+/* --- Centered Interactive Gift Box Stage --- */
+.gift-stage-dialog {
+  position: relative;
+  z-index: 10;
+  width: min(88vw, 390px);
+  height: min(76dvh, 480px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 18px;
+  transform: scale(0.68);
+  transition: transform 380ms cubic-bezier(0.22, 1.25, 0.36, 1);
+}
+
+.scene-modal.is-open .gift-stage-dialog {
+  transform: scale(1);
+}
+
+.gift-stage-dialog .modal-close-btn {
+  top: 4px;
+  right: 4px;
+}
+
+.gift-inner-aura {
+  position: absolute;
+  bottom: 135px;
+  left: 50%;
+  width: 230px;
+  height: 230px;
+  transform: translateX(-50%) scale(0.4);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 232, 178, 0.72) 0%, rgba(255, 180, 212, 0.3) 48%, rgba(255, 180, 212, 0) 74%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 500ms ease, transform 600ms ease;
+}
+
+.gift-stage-dialog.is-box-opened .gift-inner-aura {
+  opacity: 1;
+  transform: translateX(-50%) scale(1.15);
+}
+
+.gift-photo-riser {
+  position: absolute;
+  bottom: 132px;
+  left: 50%;
+  width: min(72vw, 276px);
+  transform: translate(-50%, 92px) scale(0.42);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 8;
+  transition: transform 680ms cubic-bezier(0.22, 1.15, 0.36, 1),
+              opacity 420ms ease;
+}
+
+.gift-stage-dialog.is-box-opened .gift-photo-riser {
+  transform: translate(-50%, -46px) scale(1);
+  opacity: 1;
+  pointer-events: all;
+}
+
+.gift-photo-frame {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 16px;
+  padding: 12px;
+  background: linear-gradient(155deg, #fffdf9 0%, #fcedf3 100%);
+  border: 2px solid rgba(255, 214, 232, 0.88);
+  box-shadow:
+    0 22px 48px rgba(0, 0, 0, 0.48),
+    0 0 32px rgba(255, 180, 214, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.gift-photo-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 9px;
+}
+
+.active-gift-box {
+  position: relative;
+  z-index: 12;
+  width: 192px;
+  height: 156px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  perspective: 950px;
+  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.52));
+  transition: transform 240ms ease;
+}
+
+.active-gift-box:hover:not(.is-opened) {
+  transform: scale(1.05);
+}
+
+.active-gift-lid {
+  position: relative;
+  width: 204px;
+  height: 38px;
+  left: -6px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, var(--lid-hi, #ffe7eb) 0%, var(--lid-color, #f4c7cf) 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.6),
+    0 6px 14px rgba(0, 0, 0, 0.25);
+  transform-origin: center bottom;
+  transition: transform 580ms cubic-bezier(0.22, 1.25, 0.36, 1),
+              opacity 360ms ease;
+  z-index: 14;
+}
+
+/* Plush 4-loop satin bow on centered modal box */
+.active-gift-bow {
+  position: absolute;
+  left: 50%;
+  top: -30px;
+  width: 100px;
+  height: 34px;
+  transform: translateX(-50%);
+}
+
+.bow-loop-back,
+.bow-loop-front {
+  position: absolute;
+  bottom: 0;
+  border-radius: 50% 50% 20% 42%;
+  box-shadow: inset 0 -3px 5px rgba(0, 0, 0, 0.14);
+}
+
+.bow-loop-back {
+  width: 48%;
+  height: 92%;
+  background: linear-gradient(145deg, var(--ribbon-color, #c98490), var(--ribbon-hi, #e6acb5));
+  opacity: 0.85;
+}
+
+.bow-loop-back.bow-left { left: 2%; transform: rotate(-22deg); }
+.bow-loop-back.bow-right { right: 2%; transform: scaleX(-1) rotate(-22deg); }
+
+.bow-loop-front {
+  width: 42%;
+  height: 76%;
+  background: linear-gradient(145deg, var(--ribbon-hi, #f7d4dc), var(--ribbon-color, #c98490));
+  z-index: 2;
+}
+
+.bow-loop-front.bow-left { left: 10%; transform: rotate(-8deg); }
+.bow-loop-front.bow-right { right: 10%; transform: scaleX(-1) rotate(-8deg); }
+
+.bow-knot {
+  position: absolute;
+  left: 50%;
+  bottom: -2px;
+  width: 24px;
+  height: 18px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 30%, var(--ribbon-hi, #f7d4dc), var(--ribbon-color, #c98490));
+  z-index: 3;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+}
+
+.active-ribbon-h,
+.active-ribbon-v {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 30px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, var(--ribbon-color, #c98490) 0%, var(--ribbon-hi, #f7d4dc) 50%, var(--ribbon-color, #c98490) 100%);
+}
+
+.active-gift-body {
+  position: relative;
+  width: 192px;
+  height: 118px;
+  border-radius: 0 0 10px 10px;
+  background: linear-gradient(110deg, var(--box-hi, #fff0ea) 0%, var(--box-color, #f7dcd4) 62%, var(--box-lo, #d7b2aa) 100%);
+  overflow: hidden;
+  box-shadow: inset 0 12px 20px rgba(0, 0, 0, 0.14);
+}
+
+.gift-stage-dialog.is-box-opened .active-gift-lid {
+  transform: translateY(-38px) rotateX(68deg) scale(0.92);
+  opacity: 0.72;
+}
+
+.gift-stage-dialog.is-box-opened .active-gift-box {
+  cursor: default;
+}
+
+/* --- Greeting Letter Modal (Strictly Text Only) --- */
+.letter-card-dialog {
+  position: relative;
+  z-index: 10;
+  width: min(90vw, 520px);
+  max-height: 82dvh;
+  transform: translateY(20px) scale(0.92);
+  transition: transform 340ms cubic-bezier(0.22, 1.15, 0.36, 1);
+}
+
+.scene-modal.is-open .letter-card-dialog {
+  transform: translateY(0) scale(1);
+}
+
+.letter-paper {
+  max-height: 82dvh;
+  overflow-y: auto;
+  padding: clamp(28px, 5vw, 44px) clamp(24px, 5vw, 42px);
+  border-radius: 14px;
+  background: linear-gradient(170deg, #fffaf3 0%, #faefe3 100%);
+  border: 1px solid #e4cbb6;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.85);
+  color: #4b2d30;
+}
+
+.letter-heading {
+  font-family: 'Dancing Script', 'Cormorant Garamond', cursive;
+  font-size: clamp(1.75rem, 4vw, 2.35rem);
+  font-weight: 700;
+  color: #a3435d;
+  text-align: center;
+  margin-bottom: 20px;
+  line-height: 1.3;
+}
+
+.letter-body {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.12rem, 2.3vw, 1.26rem);
+  font-weight: 500;
+  line-height: 1.82;
+  color: #4b2d30;
+  text-align: left;
+}
+
+.letter-body p + p {
+  margin-top: 14px;
+}
+
+.letter-signature {
+  margin-top: 24px;
+  font-family: 'Dancing Script', 'Cormorant Garamond', cursive;
+  font-size: clamp(1.35rem, 3vw, 1.72rem);
+  font-weight: 600;
+  color: #a3435d;
+  text-align: right;
+}
+
+/* --- Mobile Portrait Adjustments --- */
+@media (max-width: 760px) {
+  .tree-assembly {
+    bottom: 7.5dvh;
+    width: clamp(245px, 68vw, 335px);
+  }
+}

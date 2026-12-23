@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kỷ Niệm Của Chúng Mình</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles/base.css" />
+  <style>
+    body {
+      background: radial-gradient(circle at 50% 40%, #3a231b 0%, #1d100c 72%, #110806 100%);
+      color: #fbe9dc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+    }
+    .placeholder-card {
+      max-width: 480px;
+      padding: 40px 32px;
+      border-radius: 20px;
+      background: rgba(255, 240, 232, 0.06);
+      border: 1px solid rgba(255, 195, 210, 0.25);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    h1 {
+      font-size: 2.1rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: #ffd3df;
+    }
+    p {
+      font-size: 1.15rem;
+      line-height: 1.7;
+      color: rgba(255, 236, 230, 0.85);
+      margin-bottom: 24px;
+    }
+    a.back-link {
+      display: inline-block;
+      padding: 10px 24px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 195, 210, 0.45);
+      color: #ffe8ef;
+      text-decoration: none;
+      font-size: 1rem;
+      transition: background 200ms ease, transform 200ms ease;
+    }
+    a.back-link:hover {
+      background: rgba(255, 195, 210, 0.16);
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body>
+  <div id="white-transition-overlay" class="white-transition-overlay is-solid"></div>
+  <main class="placeholder-card">
+    <h1>Kỷ Niệm Của Chúng Mình</h1>
+    <p>Cánh cửa gỗ phủ dây leo đã sẵn sàng cho trang kỷ niệm đặc biệt sắp tới.</p>
+    <a class="back-link" href="../index.html">Quay lại Khu Vườn Hoa Hồng</a>
+  </main>
+  <script src="../scripts/transition.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      window.PortalTransition.initDestination();
+    });
+  </script>
+</body>
+</html>
