@@ -9,14 +9,14 @@
 (() => {
   const TARGETS = {
     anniversary: {
-      timestamp: Date.now() - 1000,
+      timestamp: Date.parse('2026-12-31T15:00:00+07:00'),
       doorId: 'door-anniversary',
       displayId: 'anniversary-display',
       url: 'anniversary/index.html',
       unlockIconType: 'heart',
     },
     birthday: {
-      timestamp: Date.now() - 1000,
+      timestamp: Date.parse('2027-01-01T00:00:00+07:00'),
       doorId: 'door-birthday',
       displayId: 'birthday-display',
       url: 'birthday/index.html',
