@@ -3,69 +3,488 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sinh Nhật Đáng Nhớ</title>
+  <title>Happy 21st Birthday · Sweety</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Dancing+Script:wght@500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles/base.css" />
-  <style>
-    body {
-      background: radial-gradient(circle at 50% 40%, #4d2635 0%, #27111b 72%, #15070e 100%);
-      color: #ffedf2;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 24px;
-    }
-    .placeholder-card {
-      max-width: 480px;
-      padding: 40px 32px;
-      border-radius: 20px;
-      background: rgba(255, 228, 238, 0.07);
-      border: 1px solid rgba(255, 198, 218, 0.28);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-    }
-    h1 {
-      font-size: 2.1rem;
-      font-weight: 600;
-      margin-bottom: 12px;
-      color: #ffd9e6;
-    }
-    p {
-      font-size: 1.15rem;
-      line-height: 1.7;
-      color: rgba(255, 235, 242, 0.86);
-      margin-bottom: 24px;
-    }
-    a.back-link {
-      display: inline-block;
-      padding: 10px 24px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 198, 218, 0.45);
-      color: #fff0f5;
-      text-decoration: none;
-      font-size: 1rem;
-      transition: background 200ms ease, transform 200ms ease;
-    }
-    a.back-link:hover {
-      background: rgba(255, 198, 218, 0.16);
-      transform: translateY(-1px);
-    }
-  </style>
+  <link rel="stylesheet" href="../styles/birthday.css" />
 </head>
-<body>
+<body class="is-curtain-locked">
+  <!-- Hidden looping background audio (no UI pill; triggers automatically at 3.5s from page entry) -->
+  <audio id="bday-bgm" src="../audio/Happy%20Birthday%20to%20You.mp3" preload="auto" loop playsinline></audio>
+
+  <!-- Matches portal white flash transition on entry (500ms fade-out) -->
   <div id="white-transition-overlay" class="white-transition-overlay is-solid"></div>
-  <main class="placeholder-card">
-    <h1>Chúc Mừng Sinh Nhật</h1>
-    <p>Cánh cửa hồng rực rỡ đã sẵn sàng cho trang sinh nhật đặc biệt sắp tới.</p>
-    <a class="back-link" href="../index.html">Quay lại Khu Vườn Hoa Hồng</a>
+
+  <!-- Minimal back-to-portal button -->
+  <a
+    href="../index.html"
+    class="minimal-icon-btn bday-back-btn"
+    aria-label="Quay lại khu vườn ba cánh cửa"
+  >
+    <svg viewBox="0 0 24 24">
+      <path d="M15 18l-6-6 6-6" />
+    </svg>
+  </a>
+
+  <!-- =====================================================================
+       OPENING OVERLAY — Red Velvet Theater Curtain & Split-Flap Countdown
+       (Reference Images 1.1 & 1.2)
+       ===================================================================== -->
+  <div id="curtain-overlay" class="curtain-overlay" aria-label="Mở màn rạp phim sinh nhật">
+    <div class="curtain-panel curtain-left" aria-hidden="true"></div>
+    <div class="curtain-panel curtain-right" aria-hidden="true"></div>
+    <div class="curtain-vignette" aria-hidden="true"></div>
+
+    <div class="curtain-content" id="curtain-content">
+      <p class="curtain-eyebrow">★</p>
+      <h1 class="curtain-title">Now Showing</h1>
+      <p class="curtain-subtitle">... A Special Birthday Feature · 21st Edition</p>
+
+      <div class="flip-clock" id="curtain-flip-clock" aria-live="polite">
+        <div class="flip-group">
+          <div class="flip-pair">
+            <span class="flip-digit" id="cd-d1">0</span>
+            <span class="flip-digit" id="cd-d2">0</span>
+          </div>
+          <span class="flip-label">DAYS</span>
+        </div>
+        <span class="flip-colon">:</span>
+        <div class="flip-group">
+          <div class="flip-pair">
+            <span class="flip-digit" id="cd-h1">0</span>
+            <span class="flip-digit" id="cd-h2">0</span>
+          </div>
+          <span class="flip-label">HRS</span>
+        </div>
+        <span class="flip-colon">:</span>
+        <div class="flip-group">
+          <div class="flip-pair">
+            <span class="flip-digit" id="cd-m1">0</span>
+            <span class="flip-digit" id="cd-m2">0</span>
+          </div>
+          <span class="flip-label">MIN</span>
+        </div>
+        <span class="flip-colon">:</span>
+        <div class="flip-group">
+          <div class="flip-pair">
+            <span class="flip-digit" id="cd-s1">0</span>
+            <span class="flip-digit" id="cd-s2">3</span>
+          </div>
+          <span class="flip-label">SEC</span>
+        </div>
+      </div>
+
+      <p class="curtain-footnote">COUNTDOWN TO CURTAIN CALL</p>
+      <p class="curtain-note">DOORS OPEN FOR YOUR 21ST CHAPTER</p>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MAIN SINGLE-SCROLL EXPERIENCE (No sub-page navigation)
+       ===================================================================== -->
+  <main id="birthday-main" class="birthday-main">
+
+    <!-- -------------------------------------------------------------------
+         SECTION 1: Cinema 20 -> 21 Odometer, Fire Dissolve & Balloons
+         (Reference Images 1.3, 1.4 & 2)
+         ------------------------------------------------------------------- -->
+    <section id="sec-cinema" class="bday-section sec-cinema" aria-label="Khoảnh khắc tuổi 20 sang 21">
+      <div class="cinema-backdrop" id="cinema-backdrop">
+        <img data-photo="01" alt="Khoảnh khắc sinh nhật tuổi 21" draggable="false" />
+        <div class="cinema-backdrop-shade"></div>
+      </div>
+
+      <!-- Giant Odometer counting 00 -> 20 -->
+      <div class="age-odometer-wrap" id="age-odometer-wrap">
+        <div class="age-odometer" id="age-odometer" aria-label="Đếm năm tuổi lên 20">
+          <span class="odo-slot" id="odo-tens">0</span>
+          <span class="odo-slot" id="odo-ones">0</span>
+        </div>
+        <p class="age-caption" id="age-caption">COUNTING THE YEARS</p>
+      </div>
+
+      <!-- Canvas renders realistic bottom-to-top fire dissolve of "20" & floating embers -->
+      <canvas id="fire-age-canvas" class="fire-age-canvas" aria-hidden="true"></canvas>
+
+      <!-- Celebration reveal: 3-depth glossy balloons + giant "21" + 3D balloon-shaped "Happy Birthday" wave & props -->
+      <div class="age-21-celebration" id="age-21-celebration" aria-hidden="true">
+        <svg class="bday-svg-defs" width="0" height="0" aria-hidden="true">
+          <defs>
+            <radialGradient id="balloonLetterFill" cx="34%" cy="28%" r="72%">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="48%" stop-color="#f8f6f2" />
+              <stop offset="84%" stop-color="#ded9d0" />
+              <stop offset="100%" stop-color="#c8c1b6" />
+            </radialGradient>
+            <filter id="balloonLetter3D" x="-25%" y="-25%" width="150%" height="150%">
+              <feGaussianBlur in="SourceAlpha" stdDeviation="3.2" result="blur" />
+              <feSpecularLighting in="blur" surfaceScale="6.5" specularConstant="0.95" specularExponent="22" lighting-color="#ffffff" result="specOut">
+                <fePointLight x="-60" y="-80" z="140" />
+              </feSpecularLighting>
+              <feComposite in="specOut" in2="SourceAlpha" operator="in" result="specMask" />
+              <feComposite in="SourceGraphic" in2="specMask" operator="arithmetic" k1="0" k2="1" k3="0.65" k4="0" result="lit" />
+              <feDropShadow in="lit" dx="0" dy="6" stdDeviation="6" flood-color="rgba(0,0,0,0.28)" />
+            </filter>
+          </defs>
+        </svg>
+        <div class="balloon-layer balloon-layer-back" id="balloon-layer-back"></div>
+        <div class="giant-21-wrap">
+          <div class="giant-21">21</div>
+        </div>
+        <div class="bubble-scatter-layer" id="bubble-scatter-layer"></div>
+        <div class="balloon-layer balloon-layer-mid" id="balloon-layer-mid"></div>
+        <div class="balloon-layer balloon-layer-front" id="balloon-layer-front"></div>
+      </div>
+
+      <button type="button" id="scroll-down-hint" class="scroll-down-hint" aria-label="Cuộn xuống xem tiếp">
+        <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg>
+      </button>
+    </section>
+
+    <!-- -------------------------------------------------------------------
+         SECTION 2: "Happy Birthday Sweety" Looping Ribbon Gallery (14 Photos)
+         (Reference Image 3 — slots 02..15)
+         ------------------------------------------------------------------- -->
+    <section id="sec-ribbon" class="bday-section sec-ribbon" aria-label="Dải ảnh Happy Birthday Sweety">
+      <div class="ribbon-editorial">
+        <h2 class="ribbon-heading">
+          <span class="thin">Happy</span>
+          <span class="bold">Birthday</span>
+          <span class="gold">Sweety</span>
+        </h2>
+        <div class="ribbon-divider"></div>
+        <p class="ribbon-message">
+          Chúc em một tuổi 21 thật rực rỡ, tràn ngập tiếng cười, bình yên và tất cả những điều ngọt ngào nhất mà trái tim em xứng đáng có được. Mong rằng từng chặng đường phía trước của em đều có thật nhiều niềm vui và những kỷ niệm chẳng thể nào quên.
+        </p>
+      </div>
+
+      <div class="ribbon-stage" id="ribbon-stage">
+        <svg class="ribbon-guide-svg" viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true">
+          <path
+            d="M 1000,190 C 830,305 640,420 490,415 C 340,410 315,280 350,185 C 385,90 495,88 530,170 C 565,252 465,400 285,435 C 165,458 70,468 -20,475"
+            fill="none"
+            stroke="rgba(214, 198, 170, 0.42)"
+            stroke-width="2"
+            stroke-dasharray="6 8"
+          />
+        </svg>
+        <div class="ribbon-track" id="ribbon-track">
+          <div class="ribbon-card" data-ribbon-idx="0"><img data-photo="02" alt="Kỷ niệm 02" draggable="false" /></div>
+          <div class="ribbon-card" data-ribbon-idx="1"><img data-photo="03" alt="Kỷ niệm 03" draggable="false" /></div>
+          <div class="ribbon-card" data-ribbon-idx="2"><img data-photo="04" alt="Kỷ niệm 04" draggable="false" /></div>
+          <div class="ribbon-card" data-ribbon-idx="3"><img data-photo="05" alt="Kỷ niệm 05" draggable="false" /></div>
+          <div class="ribbon-card" data-ribbon-idx="4"><img data-photo="06" alt="Kỷ niệm 06" draggable="false" /></div>
+          <div class="ribbon-card" data-ribbon-idx="5"><img data-photo="07" alt="Kỷ niệm 07" draggable="false" /></div>
+          <div class="ribbon-card" data-ribbon-idx="6"><img data-photo="08" alt="Kỷ niệm 08" draggable="false" /></div>
+          <div class="ribbon-card" data-ribbon-idx="7"><img data-photo="09" alt="Kỷ niệm 09" draggable="false" /></div>
+          <div class="ribbon-card" data-ribbon-idx="8"><img data-photo="10" alt="Kỷ niệm 10" draggable="false" /></div>
+          <div class="ribbon-card" data-ribbon-idx="9"><img data-photo="11" alt="Kỷ niệm 11" draggable="false" /></div>
+          <div class="ribbon-card" data-ribbon-idx="10"><img data-photo="12" alt="Kỷ niệm 12" draggable="false" /></div>
+          <div class="ribbon-card" data-ribbon-idx="11"><img data-photo="13" alt="Kỷ niệm 13" draggable="false" /></div>
+          <div class="ribbon-card" data-ribbon-idx="12"><img data-photo="14" alt="Kỷ niệm 14" draggable="false" /></div>
+          <div class="ribbon-card" data-ribbon-idx="13"><img data-photo="15" alt="Kỷ niệm 15" draggable="false" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------------
+         SECTION 3: Scattered Polaroid Wall with Pink Heart Pins (8 Photos)
+         (Reference Image 4 — slots 16..23)
+         ------------------------------------------------------------------- -->
+    <section id="sec-polaroids" class="bday-section sec-polaroids" aria-label="Bức tường ảnh Polaroid">
+      <div class="polaroid-board">
+        <!-- Left Cluster -->
+        <figure class="polaroid-card pol-1 reveal-up">
+          <span class="heart-pin" aria-hidden="true"></span>
+          <div class="polaroid-frame"><img data-photo="16" alt="Cutie" draggable="false" /></div>
+          <figcaption>Cutie</figcaption>
+        </figure>
+        <figure class="polaroid-card pol-2 reveal-up">
+          <span class="heart-pin" aria-hidden="true"></span>
+          <div class="polaroid-frame"><img data-photo="17" alt="My Love" draggable="false" /></div>
+          <figcaption>My Love</figcaption>
+        </figure>
+        <figure class="polaroid-card pol-3 reveal-up">
+          <span class="heart-pin" aria-hidden="true"></span>
+          <div class="polaroid-frame"><img data-photo="18" alt="Beautiful" draggable="false" /></div>
+          <figcaption>Beautiful</figcaption>
+        </figure>
+
+        <!-- Center Cluster -->
+        <figure class="polaroid-card pol-4 reveal-up">
+          <span class="heart-pin" aria-hidden="true"></span>
+          <div class="polaroid-frame"><img data-photo="19" alt="Sunshine" draggable="false" /></div>
+          <figcaption>Sunshine</figcaption>
+        </figure>
+        <figure class="polaroid-card pol-5 reveal-up">
+          <span class="heart-pin" aria-hidden="true"></span>
+          <div class="polaroid-frame"><img data-photo="20" alt="Dream Girl" draggable="false" /></div>
+          <figcaption>Dream Girl</figcaption>
+        </figure>
+
+        <!-- Right Cluster -->
+        <figure class="polaroid-card pol-6 reveal-up">
+          <span class="heart-pin" aria-hidden="true"></span>
+          <div class="polaroid-frame"><img data-photo="21" alt="Always You" draggable="false" /></div>
+          <figcaption>Always You</figcaption>
+        </figure>
+        <figure class="polaroid-card pol-7 reveal-up">
+          <span class="heart-pin" aria-hidden="true"></span>
+          <div class="polaroid-frame"><img data-photo="22" alt="Sweetie" draggable="false" /></div>
+          <figcaption>Sweetie</figcaption>
+        </figure>
+        <figure class="polaroid-card pol-8 reveal-up">
+          <span class="heart-pin" aria-hidden="true"></span>
+          <div class="polaroid-frame"><img data-photo="23" alt="Queen" draggable="false" /></div>
+          <figcaption>Queen</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------------
+         SECTION 4: Interactive 3D Page-Turning "VOGUE 21st Edition" Magazine
+         (Reference video bday_mag_closeup.jpg — 12 Photos: slots 24..35)
+         ------------------------------------------------------------------- -->
+    <section id="sec-magazine" class="bday-section sec-magazine" aria-label="Tạp chí VOGUE phiên bản sinh nhật 21">
+      <div class="magazine-stage-wrap">
+        <div class="vogue-book-viewport">
+          <div class="vogue-book" id="vogue-book">
+
+            <!-- SHEET 0: Cover (front) / TOC Left (back) -->
+            <div class="book-sheet" data-sheet="0">
+              <div class="sheet-face sheet-front vogue-cover">
+                <div class="vogue-masthead">VOGUE</div>
+                <div class="vogue-cover-img">
+                  <img data-photo="24" alt="Bìa tạp chí VOGUE 21" draggable="false" />
+                </div>
+                <div class="vogue-cover-left-tag">
+                  <span class="tag-pink">SPECIAL</span>
+                  <span>THE BIRTHDAY<br />ISSUE</span>
+                </div>
+                <div class="vogue-cover-right-tag">
+                  <span class="tag-num">21</span>
+                  <span class="tag-sub">BIRTHDAY<br />EDITION</span>
+                </div>
+                <div class="vogue-cover-footer">
+                  <span>CELEBRATING YOU</span>
+                  <span class="vogue-barcode"></span>
+                </div>
+              </div>
+
+              <div class="sheet-face sheet-back mag-page mag-toc-left">
+                <div class="toc-vertical-title">TABLE CONTENTS</div>
+                <div class="toc-list">
+                  <p class="toc-eyebrow">ISSUE 21 · BIRTHDAY EDITION</p>
+                  <div class="toc-item"><span>01</span><div><strong>Who's that girl?</strong><small>Nét dịu dàng khiến anh say mê</small></div></div>
+                  <div class="toc-item"><span>02</span><div><strong>Her Golden Smile</strong><small>Những khoảnh khắc rạng rỡ nhất</small></div></div>
+                  <div class="toc-item"><span>03</span><div><strong>Things I love about you</strong><small>5 điều nhỏ bé làm anh thương em mãi</small></div></div>
+                  <div class="toc-item"><span>04</span><div><strong>Favourite Memories</strong><small>Những chuyến đi và nụ cười chung</small></div></div>
+                  <div class="toc-item"><span>05</span><div><strong>Forever &amp; Always</strong><small>Lời chúc cho tuổi 21 thật đẹp</small></div></div>
+                </div>
+                <span class="mag-page-num left">01</span>
+              </div>
+            </div>
+
+            <!-- SHEET 1: TOC Right 2x2 Grid (front) / WHO'S that girl? Left (back) -->
+            <div class="book-sheet" data-sheet="1">
+              <div class="sheet-face sheet-front mag-page mag-toc-right">
+                <p class="mag-small-label">A CURATED GLIMPSE</p>
+                <div class="toc-grid-2x2">
+                  <div class="mag-photo-box"><img data-photo="25" alt="Tạp chí 25" draggable="false" /></div>
+                  <div class="mag-photo-box"><img data-photo="26" alt="Tạp chí 26" draggable="false" /></div>
+                  <div class="mag-photo-box"><img data-photo="27" alt="Tạp chí 27" draggable="false" /></div>
+                  <div class="mag-photo-box"><img data-photo="28" alt="Tạp chí 28" draggable="false" /></div>
+                </div>
+                <p class="mag-caption-center">Mỗi trang là một mảnh ký ức thật đẹp về cô gái tuổi 21.</p>
+                <span class="mag-page-num right">02</span>
+              </div>
+
+              <div class="sheet-face sheet-back mag-page mag-whos-left">
+                <h3 class="mag-serif-title">WHO'S<br /><span class="mag-script-accent">that girl?</span></h3>
+                <div class="mag-whos-photo">
+                  <img data-photo="29" alt="Who's that girl" draggable="false" />
+                </div>
+                <p class="mag-body-text">
+                  Là cô gái mang nụ cười ấm áp như nắng sớm, luôn khiến mọi ngày bình thường trở nên đáng nhớ hơn gấp nhiều lần.
+                </p>
+                <span class="mag-page-num left">03</span>
+              </div>
+            </div>
+
+            <!-- SHEET 2: WHO'S that girl? Right (front) / Things I love Left (back) -->
+            <div class="book-sheet" data-sheet="2">
+              <div class="sheet-face sheet-front mag-page mag-whos-right">
+                <p class="mag-script-sub">Our favourite girl ♥</p>
+                <div class="mag-stack-2">
+                  <div class="mag-photo-box tall"><img data-photo="30" alt="Khoảnh khắc 30" draggable="false" /></div>
+                  <div class="mag-photo-box tall"><img data-photo="31" alt="Khoảnh khắc 31" draggable="false" /></div>
+                </div>
+                <blockquote class="mag-quote">
+                  “Dịu dàng, rực rỡ và luôn tỏa sáng theo cách rất riêng của em.”
+                </blockquote>
+                <span class="mag-page-num right">04</span>
+              </div>
+
+              <div class="sheet-face sheet-back mag-page mag-love-left">
+                <h3 class="mag-script-heading">Things I love about you...</h3>
+                <ul class="love-reasons-list">
+                  <li><strong>01</strong><span>Nụ cười tự nhiên xua tan mọi mệt mỏi trong tích tắc.</span></li>
+                  <li><strong>02</strong><span>Sự chân thành, tinh tế và luôn biết quan tâm mọi người xung quanh.</span></li>
+                  <li><strong>03</strong><span>Ánh mắt long lanh mỗi khi em kể về điều em thích.</span></li>
+                  <li><strong>04</strong><span>Cách em biến những buổi hẹn giản dị thành kỷ niệm không quên.</span></li>
+                  <li><strong>05</strong><span>Vì em luôn là chính em — phiên bản tuyệt vời nhất.</span></li>
+                </ul>
+                <span class="mag-page-num left">05</span>
+              </div>
+            </div>
+
+            <!-- SHEET 3: Things I love Right (front) / FAVOURITE Memories Left (back) -->
+            <div class="book-sheet" data-sheet="3">
+              <div class="sheet-face sheet-front mag-page mag-love-right">
+                <p class="mag-small-label">21ST BIRTHDAY SPECIAL</p>
+                <div class="mag-framed-card">
+                  <div class="mag-framed-img">
+                    <img data-photo="32" alt="Chân dung tuổi 21" draggable="false" />
+                  </div>
+                  <p class="mag-framed-note">Happy 21st Birthday, Sweety</p>
+                </div>
+                <p class="mag-caption-center">Tuổi mới thật nhiều sức khỏe, may mắn và luôn được yêu thương.</p>
+                <span class="mag-page-num right">06</span>
+              </div>
+
+              <div class="sheet-face sheet-back mag-page mag-mem-left">
+                <h3 class="mag-serif-title">FAVOURITE<br /><span class="mag-script-accent">Memories</span></h3>
+                <div class="mag-mem-hero">
+                  <img data-photo="33" alt="Kỷ niệm yêu thích" draggable="false" />
+                </div>
+                <p class="mag-body-text">
+                  Cảm ơn em đã bước đến và làm cho thanh xuân của anh có thêm thật nhiều màu sắc ấm áp.
+                </p>
+                <span class="mag-page-num left">07</span>
+              </div>
+            </div>
+
+            <!-- SHEET 4: FAVOURITE Memories Right (front) / Back Cover (back) -->
+            <div class="book-sheet" data-sheet="4">
+              <div class="sheet-face sheet-front mag-page mag-mem-right">
+                <div class="mag-mem-pair">
+                  <div class="mag-photo-box wide"><img data-photo="34" alt="Kỷ niệm 34" draggable="false" /></div>
+                  <div class="mag-photo-box wide"><img data-photo="35" alt="Kỷ niệm 35" draggable="false" /></div>
+                </div>
+                <p class="mag-body-text italic">
+                  Mong rằng mỗi năm thêm một tuổi mới, chúng mình vẫn sẽ cùng nhau viết tiếp thật nhiều chương rực rỡ như thế này.
+                </p>
+                <span class="mag-page-num right">08</span>
+              </div>
+
+              <div class="sheet-face sheet-back vogue-back-cover">
+                <div class="vogue-back-brand">VOGUE</div>
+                <div class="vogue-back-line"></div>
+                <p>21ST BIRTHDAY EDITION</p>
+                <small>MADE WITH LOVE</small>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------------
+         SECTION 5: Scroll Zoom-Out Hero -> 3-Column Bento Gallery (7 Photos)
+         (Reference Image 6 — slots 36..41, 43)
+         ------------------------------------------------------------------- -->
+    <section id="sec-zoom-gallery" class="bday-section sec-zoom-gallery" aria-label="Phòng trưng bày ảnh">
+      <div class="zoom-sticky-stage">
+        <div class="zoom-grid-scaler" id="zoom-grid-scaler">
+          <div class="bento-gallery">
+            <div class="bento-col bento-col-left">
+              <div class="bento-item"><img data-photo="37" alt="Ảnh 37" draggable="false" /></div>
+              <div class="bento-item tall"><img data-photo="38" alt="Ảnh 38" draggable="false" /></div>
+            </div>
+            <div class="bento-col bento-col-center">
+              <div class="bento-item"><img data-photo="39" alt="Ảnh 39" draggable="false" /></div>
+              <div class="bento-item hero-item" id="bento-hero-item"><img data-photo="36" alt="Ảnh 36" draggable="false" /></div>
+              <div class="bento-item"><img data-photo="43" alt="Ảnh 43" draggable="false" /></div>
+            </div>
+            <div class="bento-col bento-col-right">
+              <div class="bento-item tall"><img data-photo="40" alt="Ảnh 40" draggable="false" /></div>
+              <div class="bento-item"><img data-photo="41" alt="Ảnh 41" draggable="false" /></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------------
+         SECTION 6: Interactive Soft-Brush Portrait Reveal (1 Photo)
+         (Reference Image 7 — slot 42)
+         ------------------------------------------------------------------- -->
+    <section id="sec-brush" class="bday-section sec-brush" aria-label="Bức tranh lộ dần theo nét cọ">
+      <canvas id="brush-reveal-canvas" class="brush-reveal-canvas" aria-hidden="true"></canvas>
+
+      <div class="brush-typography">
+        <p class="brush-eyebrow">♡ Wishing you the best day ♡</p>
+        <h2 class="brush-title">Happy Birthday</h2>
+        <p class="brush-subtitle">To the most special girl — may your 21st year shine as brightly as your smile.</p>
+      </div>
+
+      <div class="brush-controls">
+        <button type="button" id="brush-reveal-all-btn" class="brush-btn">Hiện toàn bộ</button>
+        <button type="button" id="brush-reset-btn" class="brush-btn ghost">Tô lại</button>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------------
+         SECTION 7: Glowing iPhone Live Birthday Chat (1 Avatar Photo: slot 44)
+         (Reference Image 11)
+         ------------------------------------------------------------------- -->
+    <section id="sec-phone" class="bday-section sec-phone" aria-label="Tin nhắn sinh nhật đặc biệt">
+      <div class="phone-device">
+        <div class="phone-notch" aria-hidden="true"></div>
+
+        <div class="phone-statusbar">
+          <span>00:00</span>
+          <div class="phone-status-icons" aria-hidden="true">
+            <span class="sig-bars"></span>
+            <span class="bat-icon"></span>
+          </div>
+        </div>
+
+        <div class="phone-chat-header">
+          <div class="phone-avatar">
+            <img data-photo="44" alt="My love" draggable="false" />
+          </div>
+          <div class="phone-user">
+            <strong>My love ♥</strong>
+            <span>iMessage · online now</span>
+          </div>
+        </div>
+
+        <div class="phone-chat-body" id="phone-chat-body">
+          <div class="chat-timestamp">TODAY · 00:00 AM</div>
+        </div>
+
+        <div class="phone-input-bar">
+          <div class="phone-input-field" id="phone-input-field">
+            <span id="phone-typing-text"></span><span class="typing-cursor" id="typing-cursor"></span>
+          </div>
+          <button type="button" class="phone-send-btn" id="phone-replay-btn" aria-label="Gửi lại lời chúc">
+            <svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" /></svg>
+          </button>
+        </div>
+      </div>
+
+      <button type="button" id="bday-replay-top-btn" class="bday-replay-top-btn">
+        ↑ Xem lại từ đầu
+      </button>
+    </section>
+
   </main>
+
   <script src="../scripts/transition.js"></script>
-  <script>
-    window.addEventListener('DOMContentLoaded', () => {
-      window.PortalTransition.initDestination();
-    });
-  </script>
+  <script src="../scripts/birthday.js"></script>
 </body>
 </html>

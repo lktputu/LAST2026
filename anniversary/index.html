@@ -3,69 +3,323 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kỷ Niệm Của Chúng Mình</title>
+  <title>4th Anniversary — From Me To You</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles/base.css" />
-  <style>
-    body {
-      background: radial-gradient(circle at 50% 40%, #3a231b 0%, #1d100c 72%, #110806 100%);
-      color: #fbe9dc;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 24px;
-    }
-    .placeholder-card {
-      max-width: 480px;
-      padding: 40px 32px;
-      border-radius: 20px;
-      background: rgba(255, 240, 232, 0.06);
-      border: 1px solid rgba(255, 195, 210, 0.25);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-    }
-    h1 {
-      font-size: 2.1rem;
-      font-weight: 600;
-      margin-bottom: 12px;
-      color: #ffd3df;
-    }
-    p {
-      font-size: 1.15rem;
-      line-height: 1.7;
-      color: rgba(255, 236, 230, 0.85);
-      margin-bottom: 24px;
-    }
-    a.back-link {
-      display: inline-block;
-      padding: 10px 24px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 195, 210, 0.45);
-      color: #ffe8ef;
-      text-decoration: none;
-      font-size: 1rem;
-      transition: background 200ms ease, transform 200ms ease;
-    }
-    a.back-link:hover {
-      background: rgba(255, 195, 210, 0.16);
-      transform: translateY(-1px);
-    }
-  </style>
+  <link rel="stylesheet" href="../styles/anniversary.css" />
 </head>
-<body>
+<body class="anni-body is-stage-gift">
+  <!-- Headless looping background music (starts on gift click) -->
+  <audio id="anni-bgm" src="../audio/Y%C3%8AU%20EM%20C%E1%BB%A8%20%C4%90%E1%BB%82%20ANH.mp3" preload="auto" loop playsinline></audio>
+
+  <!-- White flash fade-in from Portal transition -->
   <div id="white-transition-overlay" class="white-transition-overlay is-solid"></div>
-  <main class="placeholder-card">
-    <h1>Kỷ Niệm Của Chúng Mình</h1>
-    <p>Cánh cửa gỗ phủ dây leo đã sẵn sàng cho trang kỷ niệm đặc biệt sắp tới.</p>
-    <a class="back-link" href="../index.html">Quay lại Khu Vườn Hoa Hồng</a>
-  </main>
+
+  <!-- Minimal floating back button to Portal -->
+  <a href="../index.html" class="portal-back-fab" id="portal-back-fab" aria-label="Quay lại Khu Vườn Hoa Hồng" title="Quay lại Khu Vườn Hoa Hồng">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M15 6l-6 6 6 6" />
+    </svg>
+  </a>
+
+  <!-- =====================================================================
+       STAGE 1: Hand-Sketched Pink Gift Box Opening (Image 1)
+       ===================================================================== -->
+  <section id="stage-gift" class="anni-stage stage-gift is-active" aria-label="Hộp quà kỷ niệm 4 năm">
+    <div class="gift-rose-flourish" id="gift-rose-flourish" aria-hidden="true">
+      <img src="../assets/sprites/rose-pink.png" alt="" class="fl-rose r1" draggable="false" />
+      <img src="../assets/sprites/rose-white.png" alt="" class="fl-rose r2" draggable="false" />
+      <img src="../assets/sprites/rose-peach.png" alt="" class="fl-rose r3" draggable="false" />
+      <img src="../assets/sprites/rose-pink.png" alt="" class="fl-rose r4" draggable="false" />
+      <img src="../assets/sprites/rose-dusty.png" alt="" class="fl-rose r5" draggable="false" />
+    </div>
+
+    <div class="gift-center-wrap" id="gift-center-wrap">
+      <button type="button" class="gift-sketch-btn" id="gift-open-btn" aria-label="Chạm để mở hộp quà">
+        <img src="../assets/sprites/anni-gift-box.png" alt="Hộp quà hồng vẽ tay" class="gift-sketch-img" draggable="false" />
+      </button>
+
+      <h1 class="gift-heading">For you, my baby.</h1>
+      <p class="gift-sub-hint">(tap to open)</p>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       STAGE 2: 3D Rose Petal Vortex -> Pink Particle Morphing Text (Images 2–6)
+       ===================================================================== -->
+  <section id="stage-cinema" class="anni-stage stage-cinema" aria-label="Hiệu ứng cánh hoa và chữ hạt hồng">
+    <canvas id="anni-cinema-canvas" class="anni-cinema-canvas" aria-hidden="true"></canvas>
+    <p class="cinema-subtitle" id="cinema-subtitle" aria-live="polite"></p>
+  </section>
+
+  <!-- =====================================================================
+       STAGE 3: Warm Vintage Parchment Romantic Scroll (Images 7 & 8)
+       ===================================================================== -->
+  <section id="stage-story" class="anni-stage stage-story" aria-label="Thư tình kỷ niệm 4 năm">
+    <!-- Top-left vintage dried rose corner cluster (Image 8) -->
+    <div class="parchment-rose-corner" aria-hidden="true">
+      <img src="../assets/sprites/anni-dried-roses.png" alt="" class="corner-dried-roses" draggable="false" />
+    </div>
+
+    <div class="story-scroll-inner">
+      <!-- Hero Block (Image 8) -->
+      <div class="story-hero reveal-soft">
+        <h2 class="story-heading">From me to you.</h2>
+        <p class="story-subheading">This is how much I love you.</p>
+
+        <!-- Hand-drawn watercolor couple illustration (Image 8) -->
+        <div class="story-couple-wrap">
+          <img src="../assets/sprites/anni-couple.png" alt="Cặp đôi ngồi nắm tay nhau" class="story-couple-img" draggable="false" />
+        </div>
+
+        <div class="story-divider" aria-hidden="true">
+          <span>♦</span>
+          <span class="heart-glyph">♡</span>
+          <span>♦</span>
+        </div>
+      </div>
+
+      <!-- Quote Sticky Note Card (Video frame 9) -->
+      <div class="story-quote-wrap reveal-soft">
+        <div class="story-quote-card">
+          <p>In your <span class="accent-rose">smile</span>, I found my <span class="accent-sage">peace</span>.</p>
+          <p>In your <span class="accent-rose">love</span>, I found my <span class="accent-sage">home</span>.</p>
+        </div>
+      </div>
+
+      <!-- Pixel-Art Heart Padlock (Image 9) -->
+      <div class="story-lock-wrap reveal-soft">
+        <button type="button" class="pixel-lock-btn" id="open-passkey-btn" aria-label="Chạm để mở khoá kỷ niệm bí mật">
+          <svg class="pixel-lock-svg" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true">
+            <!-- Soft pastel peach-apricot shackle -->
+            <rect x="9" y="2" width="6" height="1" fill="#e5ba92" />
+            <rect x="8" y="3" width="1" height="1" fill="#d9a176" />
+            <rect x="15" y="3" width="1" height="1" fill="#d9a176" />
+            <rect x="9" y="3" width="6" height="1" fill="#fae2c7" />
+            <rect x="7" y="4" width="1" height="5" fill="#d9a176" />
+            <rect x="16" y="4" width="1" height="5" fill="#d9a176" />
+            <rect x="8" y="4" width="1" height="5" fill="#fae2c7" />
+            <rect x="15" y="4" width="1" height="5" fill="#efc096" />
+            <rect x="9" y="4" width="6" height="1" fill="#e5b084" />
+            <!-- Soft pastel heart body outline -->
+            <rect x="5" y="8" width="4" height="1" fill="#cf8a62" />
+            <rect x="15" y="8" width="4" height="1" fill="#cf8a62" />
+            <rect x="9" y="9" width="2" height="1" fill="#cf8a62" />
+            <rect x="13" y="9" width="2" height="1" fill="#cf8a62" />
+            <rect x="11" y="10" width="2" height="1" fill="#cf8a62" />
+            <rect x="4" y="9" width="1" height="1" fill="#cf8a62" />
+            <rect x="19" y="9" width="1" height="1" fill="#cf8a62" />
+            <rect x="3" y="10" width="1" height="5" fill="#cf8a62" />
+            <rect x="20" y="10" width="1" height="5" fill="#cf8a62" />
+            <rect x="4" y="15" width="1" height="2" fill="#cf8a62" />
+            <rect x="19" y="15" width="1" height="2" fill="#cf8a62" />
+            <rect x="5" y="17" width="2" height="1" fill="#cf8a62" />
+            <rect x="17" y="17" width="2" height="1" fill="#cf8a62" />
+            <rect x="7" y="18" width="2" height="1" fill="#cf8a62" />
+            <rect x="15" y="18" width="2" height="1" fill="#cf8a62" />
+            <rect x="9" y="19" width="2" height="1" fill="#cf8a62" />
+            <rect x="13" y="19" width="2" height="1" fill="#cf8a62" />
+            <rect x="11" y="20" width="2" height="1" fill="#cf8a62" />
+            <!-- Soft apricot-cream gradient fill -->
+            <rect x="5" y="9" width="4" height="1" fill="#f9d0aa" />
+            <rect x="15" y="9" width="4" height="1" fill="#f1b080" />
+            <rect x="4" y="10" width="7" height="2" fill="#f8c89c" />
+            <rect x="13" y="10" width="7" height="2" fill="#efa876" />
+            <rect x="4" y="11" width="16" height="4" fill="#f3b685" />
+            <rect x="5" y="15" width="14" height="2" fill="#ec9f6c" />
+            <rect x="7" y="17" width="10" height="1" fill="#e59360" />
+            <rect x="9" y="18" width="6" height="1" fill="#dc8654" />
+            <rect x="11" y="19" width="2" height="1" fill="#d47d4c" />
+            <!-- Creamy highlight pixels -->
+            <rect x="5" y="10" width="3" height="2" fill="#ffebd3" />
+            <rect x="5" y="12" width="1" height="2" fill="#ffe1be" />
+            <!-- Soft rose-mauve keyhole -->
+            <rect x="11" y="13" width="2" height="2" fill="#9c424c" />
+            <rect x="11" y="15" width="2" height="1" fill="#b45862" />
+          </svg>
+        </button>
+        <p class="lock-hint">tap to open</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       STAGE 4: Passkey Keypad -> Rose Wreath Loader -> Unlocked (Images 9–11)
+       ===================================================================== -->
+  <section id="stage-passkey" class="anni-stage stage-passkey" aria-label="Nhập mật khẩu mở kỷ niệm">
+    <button type="button" class="passkey-close-btn" id="passkey-close-btn" aria-label="Đóng">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+    </button>
+
+    <!-- Sub-view A: Keypad (Image 9) -->
+    <div class="passkey-subview is-active" id="passkey-view-pad">
+      <div class="passkey-emblem" aria-hidden="true">
+        <svg class="pixel-lock-svg small" viewBox="0 0 24 24" shape-rendering="crispEdges">
+          <rect x="9" y="2" width="6" height="1" fill="#e5ba92" />
+          <rect x="8" y="3" width="1" height="1" fill="#d9a176" />
+          <rect x="15" y="3" width="1" height="1" fill="#d9a176" />
+          <rect x="9" y="3" width="6" height="1" fill="#fae2c7" />
+          <rect x="7" y="4" width="1" height="5" fill="#d9a176" />
+          <rect x="16" y="4" width="1" height="5" fill="#d9a176" />
+          <rect x="8" y="4" width="1" height="5" fill="#fae2c7" />
+          <rect x="15" y="4" width="1" height="5" fill="#efc096" />
+          <rect x="9" y="4" width="6" height="1" fill="#e5b084" />
+          <rect x="5" y="8" width="4" height="1" fill="#cf8a62" />
+          <rect x="15" y="8" width="4" height="1" fill="#cf8a62" />
+          <rect x="9" y="9" width="2" height="1" fill="#cf8a62" />
+          <rect x="13" y="9" width="2" height="1" fill="#cf8a62" />
+          <rect x="11" y="10" width="2" height="1" fill="#cf8a62" />
+          <rect x="3" y="10" width="1" height="5" fill="#cf8a62" />
+          <rect x="20" y="10" width="1" height="5" fill="#cf8a62" />
+          <rect x="4" y="15" width="1" height="2" fill="#cf8a62" />
+          <rect x="19" y="15" width="1" height="2" fill="#cf8a62" />
+          <rect x="5" y="17" width="2" height="1" fill="#cf8a62" />
+          <rect x="17" y="17" width="2" height="1" fill="#cf8a62" />
+          <rect x="7" y="18" width="2" height="1" fill="#cf8a62" />
+          <rect x="15" y="18" width="2" height="1" fill="#cf8a62" />
+          <rect x="9" y="19" width="6" height="1" fill="#cf8a62" />
+          <rect x="11" y="20" width="2" height="1" fill="#cf8a62" />
+          <rect x="5" y="9" width="4" height="1" fill="#f9d0aa" />
+          <rect x="15" y="9" width="4" height="1" fill="#f1b080" />
+          <rect x="4" y="10" width="16" height="5" fill="#f3b685" />
+          <rect x="5" y="15" width="14" height="2" fill="#ec9f6c" />
+          <rect x="7" y="17" width="10" height="1" fill="#e59360" />
+          <rect x="9" y="18" width="6" height="1" fill="#dc8654" />
+          <rect x="5" y="10" width="3" height="2" fill="#ffebd3" />
+          <rect x="11" y="13" width="2" height="2" fill="#9c424c" />
+        </svg>
+      </div>
+
+      <h2 class="passkey-title">Enter Passkey</h2>
+
+      <div class="passkey-dots" id="passkey-dots" aria-label="Tiến độ nhập mật khẩu">
+        <span class="pk-dot"></span>
+        <span class="pk-line"></span>
+        <span class="pk-dot"></span>
+        <span class="pk-line"></span>
+        <span class="pk-dot"></span>
+        <span class="pk-line"></span>
+        <span class="pk-dot"></span>
+      </div>
+
+      <div class="passkey-keypad" role="group" aria-label="Bàn phím số">
+        <button type="button" class="pk-key" data-digit="1">1</button>
+        <button type="button" class="pk-key" data-digit="2">2</button>
+        <button type="button" class="pk-key" data-digit="3">3</button>
+        <button type="button" class="pk-key" data-digit="4">4</button>
+        <button type="button" class="pk-key" data-digit="5">5</button>
+        <button type="button" class="pk-key" data-digit="6">6</button>
+        <button type="button" class="pk-key" data-digit="7">7</button>
+        <button type="button" class="pk-key" data-digit="8">8</button>
+        <button type="button" class="pk-key" data-digit="9">9</button>
+        <span class="pk-spacer" aria-hidden="true"></span>
+        <button type="button" class="pk-key" data-digit="0">0</button>
+        <button type="button" class="pk-key pk-clear" data-action="clear">Clear</button>
+      </div>
+
+    </div>
+
+    <!-- Wrong Passkey Cute Popup Modal (Image 10) -->
+    <div class="passkey-wrong-modal" id="passkey-wrong-modal" hidden role="alertdialog" aria-modal="true" aria-labelledby="wrong-modal-msg">
+      <div class="passkey-wrong-card">
+        <div class="wrong-modal-heart" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 20.6C12 20.6 2.8 14.5 2.8 8.3C2.8 5.2 5.2 3 8 3C9.8 3 11.2 4 12 5.3C12.8 4 14.2 3 16 3C18.8 3 21.2 5.2 21.2 8.3C21.2 14.5 12 20.6 12 20.6Z" />
+          </svg>
+        </div>
+        <p class="wrong-modal-msg" id="wrong-modal-msg">
+          Mon cần mật khẩu phải khum, hun 1 cái có 1 số <span class="inline-heart" aria-hidden="true">❤️</span>
+        </p>
+        <button type="button" class="wrong-modal-ok" id="passkey-wrong-ok">Thử lại nè</button>
+      </div>
+    </div>
+
+    <!-- Sub-view B: Rotating 8-Rose Wreath Loader (Image 10) -->
+    <div class="passkey-subview" id="passkey-view-loading" aria-live="polite">
+      <div class="rose-wreath" aria-hidden="true">
+        <img src="../assets/sprites/rose-pink.png" alt="" class="wr-rose wr-1" draggable="false" />
+        <img src="../assets/sprites/rose-pink.png" alt="" class="wr-rose wr-2" draggable="false" />
+        <img src="../assets/sprites/rose-white.png" alt="" class="wr-rose wr-3" draggable="false" />
+        <img src="../assets/sprites/rose-white.png" alt="" class="wr-rose wr-4" draggable="false" />
+        <img src="../assets/sprites/rose-pink.png" alt="" class="wr-rose wr-5" draggable="false" />
+        <img src="../assets/sprites/rose-pink.png" alt="" class="wr-rose wr-6" draggable="false" />
+        <img src="../assets/sprites/rose-white.png" alt="" class="wr-rose wr-7" draggable="false" />
+        <img src="../assets/sprites/rose-white.png" alt="" class="wr-rose wr-8" draggable="false" />
+      </div>
+      <p class="loading-label">LOADING</p>
+    </div>
+
+    <!-- Sub-view C: Unlocked Confirmation (Image 11) -->
+    <div class="passkey-subview" id="passkey-view-unlocked" aria-live="polite">
+      <p class="unlocked-label">✓ Unlocked</p>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       STAGE 5: Secret 12-Photo Polaroid Wall & Handwritten Letter (Images 12–13)
+       ===================================================================== -->
+  <section id="stage-secret" class="anni-stage stage-secret" aria-label="Album 12 ảnh kỷ niệm và bức thư tình">
+    <button type="button" class="secret-back-pill" id="secret-back-btn">
+      <span>&lt;</span> Back
+    </button>
+
+    <div class="secret-scroll-inner">
+      <!-- 12-Photo Organic Polaroid Collage (Balanced 4-col exact aspect ratios, Slots 01..12) -->
+      <div class="secret-polaroid-grid">
+        <div class="pol-col">
+          <figure class="anni-pol tilt-l2 r-3-4" data-slot="01"><div class="anni-pol-img"><img data-anni-photo="01" alt="Kỷ niệm 01" draggable="false" /></div></figure>
+          <figure class="anni-pol tilt-r1 r-3-4" data-slot="05"><div class="anni-pol-img"><img data-anni-photo="05" alt="Kỷ niệm 05" draggable="false" /></div></figure>
+          <figure class="anni-pol tilt-l1 r-9-16" data-slot="12"><div class="anni-pol-img"><img data-anni-photo="12" alt="Kỷ niệm 12" draggable="false" /></div></figure>
+        </div>
+
+        <div class="pol-col">
+          <figure class="anni-pol tilt-r1 r-9-16" data-slot="02"><div class="anni-pol-img"><img data-anni-photo="02" alt="Kỷ niệm 02" draggable="false" /></div></figure>
+          <figure class="anni-pol tilt-r2 r-3-4" data-slot="06"><div class="anni-pol-img"><img data-anni-photo="06" alt="Kỷ niệm 06" draggable="false" /></div></figure>
+          <figure class="anni-pol tilt-l1 r-3-4" data-slot="09"><div class="anni-pol-img"><img data-anni-photo="09" alt="Kỷ niệm 09" draggable="false" /></div></figure>
+        </div>
+
+        <div class="pol-col">
+          <figure class="anni-pol tilt-l1 r-4-3" data-slot="10"><div class="anni-pol-img"><img data-anni-photo="10" alt="Kỷ niệm 10" draggable="false" /></div></figure>
+          <figure class="anni-pol tilt-l2 r-strip" data-slot="11"><div class="anni-pol-img"><img data-anni-photo="11" alt="Kỷ niệm 11" draggable="false" /></div></figure>
+          <figure class="anni-pol tilt-r1 r-1-1" data-slot="08"><div class="anni-pol-img"><img data-anni-photo="08" alt="Kỷ niệm 08" draggable="false" /></div></figure>
+        </div>
+
+        <div class="pol-col">
+          <figure class="anni-pol tilt-r1 r-3-4" data-slot="03"><div class="anni-pol-img"><img data-anni-photo="03" alt="Kỷ niệm 03" draggable="false" /></div></figure>
+          <figure class="anni-pol tilt-l1 r-3-4" data-slot="04"><div class="anni-pol-img"><img data-anni-photo="04" alt="Kỷ niệm 04" draggable="false" /></div></figure>
+          <figure class="anni-pol tilt-r2 r-3-4" data-slot="07"><div class="anni-pol-img"><img data-anni-photo="07" alt="Kỷ niệm 07" draggable="false" /></div></figure>
+        </div>
+      </div>
+
+      <!-- Handwritten Lined Love Letter Card (Image 13) -->
+      <article class="love-letter-card" aria-label="Bức thư tình kỷ niệm 4 năm">
+        <p class="letter-salutation">Gửi em yêu của anh,</p>
+        <p>Vậy là chúng mình đã cùng nhau đi qua trọn vẹn 4 năm — một hành trình không quá dài nhưng đủ để anh biết rằng được ở bên em chính là điều dịu dàng và quý giá nhất trong cuộc đời anh.</p>
+        <p>Cảm ơn em vì đã luôn ở đó, từ những ngày nắng rực rỡ đến cả những buổi chiều mệt mỏi nhất. Mỗi khi thấy em cười, mọi lo âu dường như tan biến hết, chỉ còn lại cảm giác bình yên rất riêng mà chẳng nơi nào khác có được.</p>
+        <p>Anh thương từng thói quen nhỏ của em, thương cách em quan tâm âm thầm và cả những lúc tụi mình trêu chọc nhau chẳng biết chán. 4 năm trôi qua, trái tim anh vẫn luôn rung động như ngày đầu tiên.</p>
+        <p>Mong rằng những năm tháng về sau, chúng mình vẫn sẽ nắm chặt tay nhau, cùng đi thêm thật nhiều nơi và viết tiếp những kỷ niệm thật đẹp em nhé.</p>
+        <p class="letter-closing">Mãi yêu và thương em nhất,<br />Người luôn bên em</p>
+      </article>
+
+      <div class="letter-heart-divider" aria-hidden="true">♡</div>
+
+      <!-- Closing Signature (Image 13) -->
+      <footer class="secret-footer">
+        <p class="sig-main">I will always love you</p>
+        <p class="sig-sub">From, your forever</p>
+      </footer>
+    </div>
+  </section>
+
+  <!-- Simple Click-to-Zoom Lightbox for 12 Polaroids -->
+  <div class="anni-lightbox" id="anni-lightbox" hidden aria-modal="true" role="dialog" aria-label="Xem ảnh phóng to">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Đóng ảnh">&times;</button>
+    <img id="lightbox-img" alt="Ảnh kỷ niệm phóng to" />
+  </div>
+
   <script src="../scripts/transition.js"></script>
-  <script>
-    window.addEventListener('DOMContentLoaded', () => {
-      window.PortalTransition.initDestination();
-    });
-  </script>
+  <script src="../scripts/anniversary.js"></script>
 </body>
 </html>

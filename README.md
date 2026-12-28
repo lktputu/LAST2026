@@ -18,13 +18,11 @@ ANNI_LAST2026/
 │   └── index.html             # Placeholder starter page for Anniversary (unlocks Dec 31, 2026 15:00 GMT+7)
 ├── birthday/
 │   └── index.html             # Placeholder starter page for Birthday (unlocks Jan 1, 2027 00:00 GMT+7)
-├── pictures/                  # User-supplied sticker/photo assets for the 5 Christmas gift boxes
-│   ├── README.txt             # Quick placement guide
-│   ├── gift1.png              # Gift Box 1 sticker (supports .png, .jpg, .jpeg, .webp via fallback loader)
-│   ├── gift2.png              # Gift Box 2 sticker
-│   ├── gift3.png              # Gift Box 3 sticker
-│   ├── gift4.png              # Gift Box 4 sticker
-│   └── gift5.png              # Gift Box 5 sticker
+├── pictures/                  # User-supplied sticker/photo assets for Christmas & Birthday
+│   ├── README.txt             # Quick placement guide for Christmas gift boxes
+│   ├── gift1.png .. gift5.png # 5 Christmas gift box stickers (.png/.jpg/.jpeg/.webp)
+│   └── birthday/              # Dedicated folder for the 44 Birthday photos (01..44)
+│       └── README.txt         # Slot-by-slot guide for all 44 photos
 ├── audio/                     # Background music directory
 │   └── README.txt             # Instructions for adding the Vietnamese Christmas ballad .mp3
 ├── assets/
@@ -33,13 +31,15 @@ ANNI_LAST2026/
 ├── styles/
 │   ├── base.css               # Reset, responsive viewport rules, white-flash transition overlay
 │   ├── portal.css             # Page 1: Rose cascade intro, rose garden, 3 arched doors, countdown clocks
-│   └── christmas.css          # Page 2: Night sky village, pink tree, hanging cards, 5 gift boxes, modals
+│   ├── christmas.css          # Page 2: Night sky village, pink tree, hanging cards, 5 gift boxes, modals
+│   └── birthday.css           # Page 3: Single-scroll 21st birthday experience (curtain, 20->21, ribbon, Vogue, lanyard, chat)
 └── scripts/
     ├── transition.js          # Shared white-flash portal transition & destination 500ms white fade-in
     ├── audio.js               # Seamless background audio controller (Web Audio fallback + MP3 player)
     ├── portal.js              # Page 1: Rose cascade canvas/DOM intro, breathing roses, timers, 3D doors
     ├── tree3d-asset.js        # Pre-baked file://-safe WebP data URIs, silhouette profile & 3D relief map from pink-tree.png
-    └── christmas.js           # Page 2: Image-based WebGL 3D tree entry, twin lace garlands, snow/glitter canvas, Santa sleigh, gifts & cards
+    ├── christmas.js           # Page 2: Image-based WebGL 3D tree entry, twin snowflake trails, snow/glitter canvas, Santa sleigh, gifts & cards
+    └── birthday.js            # Page 3: 44-photo loader, curtain & fire dissolve 20->21, ribbon spline, 3D Vogue book, brush reveal, lanyard physics, live chat
 ```
 
 ---
@@ -153,7 +153,33 @@ When an unlocked door is clicked (inspired by `Video_hieuung_cua.mp4`, opening *
 
 ---
 
-## 5. Timing & Target Constants Summary
+## 5. Page 3 Specification — Birthday Celebration (`birthday/`, Single-Scroll)
+
+Single-page vertical scroll experience (no sub-page navigation), built from `video_tongthe.mp4` and reference images `1.1–1.4, 2–11`, updated from `22 → 23` to **`20 → 21`**. Uses **`44` photo slots** in `pictures/birthday/` (`01`–`44`, auto-probing `.jpg/.jpeg/.png/.webp`, padded and unpadded, with styled editorial placeholders until populated):
+- **Headless Looping Audio:** Preloads `audio/Happy Birthday to You.mp3` (`loop = true`) and automatically starts playback at `3.5s` (`3500ms`) from page entry (no UI player pill), keeping a silent one-time gesture unlock fallback strictly if browser autoplay policy blocks a cold direct load.
+- **Opening Red Velvet Theater Curtain (`#curtain-overlay`):** Pleated red velvet curtains, gold `Now Showing`, 4-pair flip-clock countdown (`00:00:00:03 → 00`), no skip button — automatically parts left/right to unlock scroll and play music.
+- **Section 1 — Cinema `20 → 21` (`#sec-cinema`, Slot `01`):** Odometer `00 → 20`, organic 2D fractal-noise burning fire/ember dissolve of `20` (charred holes inside digits, molten orange-gold edges, fine streaking sparks), transitioning into lightly blurred backdrop `01` (`blur(1.5px)`), massive centered `21`, single organic wave of 3D inflated white clay/bubble letters (`Happy Birthday`) with 3 glossy SVG birthday props (party popper cone, cream-gold cake with glowing candle, pink mini-balloon), 3-depth-layer translucent glossy latex balloons (back, overlapping mid, bokeh-blurred foreground) that fly smoothly upward from below through `21` and exit off the top once with no loop, minimal chevron-only scroll hint, and zero music player pill.
+- **Section 2 — Looping Ribbon Gallery (`#sec-ribbon`, Slots `02–15`):** `Happy Birthday Sweety` editorial intro + 14 photos gliding along a smooth closed-loop ribbon path (full original color, subtle brightness lift on hover).
+- **Section 3 — Polaroid Wall (`#sec-polaroids`, Slots `16–23`):** 8 tilted Polaroid cards pinned with pink 3D heart push-pins across 3 organic clusters.
+- **Section 4 — 3D Page-Turning `VOGUE 21st Edition` Magazine (`#sec-magazine`, Slots `24–35`):** Clean 5-sheet interactive `rotateY(-180deg)` flipbook (click directly on pages to flip; no bottom buttons/hint text).
+- **Section 5 — Scroll Zoom-Out 3-Column Bento Gallery (`#sec-zoom-gallery`, Slots `36–41, 43`):** `155dvh` sticky scroll track (using `overflow-x: clip` on `html, body` for native sticky behavior with zero black gap) zooming smoothly from centered hero photo `36` (`scale(1.58 → 1.0)`) out to the 3-column 7-photo grid (left: `37, 38`; center: `39, 36, 43`; right: `40, 41`).
+- **Section 6 — Soft-Brush Portrait Reveal (`#sec-brush`, Slot `42`):** `file://`-safe `source-in` feathered brush canvas gently revealing portrait `42` behind `Happy Birthday` typography (`Hiện toàn bộ` / `Tô lại`).
+- **Section 7 — Glowing iPhone Live Chat (`#sec-phone`, Slot `44`):** `IntersectionObserver`-triggered typing animation sending 4 warm golden-yellow Vietnamese birthday bubbles with circular avatar `44`, replay button, and scroll-to-top button.
+
+---
+
+## 5B. Middle Door Specification — 4th Anniversary (`anniversary/`, 5-Stage Experience)
+
+Built from `video_anni_tongthe.mp4` and reference images `1–13`, using **`12` photo slots** in `pictures/anniversary/` (`01`–`12`, auto-probing `.jpg/.jpeg/.png/.webp`, padded & unpadded, with warm editorial placeholders until populated):
+- **Stage 1 — Hand-Sketched Pink Gift Box (`#stage-gift`):** Blush-cream backdrop, colored-pencil pink hatched gift box inline SVG (`For you, my baby.` + `(tap to open)`), popping lid + top rose flourish on click.
+- **Stage 2 — 3D Rose Petal Vortex → Pink Particle Morphing Text (`#stage-cinema`):** Fullscreen `<canvas>` on `#050205` with blooming crimson rose bud bursting into `78` 3D tumbling petals, then `2,100` glowing pink particles morphing through the exact 4 user phrases (each held cleanly for `3000ms`): `HAPPY ANNIVERSARY`, `4 NĂM LUÔN NÈ`, `THƯƠNG EM NHẤT`, `LOVE YOU`.
+- **Stage 3 — Warm Vintage Parchment Scroll (`#stage-story`):** Vintage dried rose corner cluster, `From me to you.` / `This is how much I love you.` + hand-drawn sitting couple SVG, sticky quote note (`In your smile, I found my peace. / In your love, I found my home.`), and pixel-art peach-gold heart padlock (`tap to open`).
+- **Stage 4 — Passkey Keypad → Rose Wreath Loader → `✓ Unlocked` (`#stage-passkey`):** Default `PASSKEY = '3112'` (editable at top of `scripts/anniversary.js`), frosted keypad `0–9` + `Clear` + keyboard input, rotating 8-rose wreath (`rose-pink.png` & `rose-white.png`), and `✓ Unlocked` fade-in.
+- **Stage 5 — Secret 12-Photo Polaroid Wall & Handwritten Love Letter (`#stage-secret`):** Responsive 4-column tilted Polaroid masonry wall (`01`–`12`) with click-to-zoom lightbox, cream lined stationery card with a heartfelt 4th Anniversary Vietnamese letter, `I will always love you` / `From, your forever` closing signature, and floating `< Back` pill.
+
+---
+
+## 6. Timing & Target Constants Summary
 
 | Constant | Value | Description |
 | --- | --- | --- |
@@ -207,3 +233,58 @@ When an unlocked door is clicked (inspired by `Video_hieuung_cua.mp4`, opening *
   1. Replaced the twin scalloped lace ribbons with **two `180°`-offset glowing 6-arm dendritic pastel-pink crystal snowflakes** (3D camera-facing WebGL quads with rotating crystal SDF + soft halo, hardware depth-tested) trailing **slender camera-perpendicular sparkling pastel-pink comet light trails** (`180` segments/strand) and `440` head-weighted pastel-pink stardust & 4-ray diamond starlets.
   2. Added shared `GLSL_SNOW_LIGHT` 3D point-light + helical-wake illumination across `coreProg`, `boughProg`, `ornProg`, `envProg`, `wireProg`, and `fairyProg`: the 3D tree starts dark nocturnal (`~10–12%` brightness, fairy bulbs OFF, dark star silhouette) and progressively lights up with pastel-pink proximity glow right as the two snowflakes sweep upward past each branch, bauble, and bulb.
   3. Replaced the strong topper cross-flare with a gentle pastel-pink collision burst (`nổ nhẹ` at `3980ms–4820ms`): soft radial pastel-pink bloom, thin expanding ripple ring, 6 slender `60°`-spaced crystal rays, and a drifting shower of `18` rotating pastel-pink mini-snowflakes + `30` fine sparkles igniting the star topper.
+- **2026-12-26 (Update 8) — Complete Single-Scroll 21st Birthday Experience (`birthday/`) & 44-Photo Folder:**
+  1. Created dedicated photo directory `pictures/birthday/` with Vietnamese slot-by-slot `README.txt` guide for 44 images (`01`–`44`, auto-probing `.jpg/.jpeg/.png/.webp` padded & unpadded, with styled editorial placeholders until populated).
+  2. Built `birthday/index.html`, `styles/birthday.css`, and `scripts/birthday.js` matching `video_tongthe.mp4` and reference images `1.1–1.4, 2–11` with age updated from `22 → 23` to **`20 → 21`** across a single vertical scroll: red velvet theater curtain + flip countdown, cinema odometer & fire/ember dissolve `20 → 21` + floating balloons, looping 14-photo ribbon (`02–15`), 8-card Polaroid wall with pink heart pins (`16–23`), interactive 5-sheet 3D `VOGUE 21st Edition` flipbook (`24–35`), sticky scroll zoom-out bento gallery (`36–41`), `file://`-safe soft-brush portrait reveal (`42`), physics-driven 3D swinging lanyard VIP Pass with flippable mandala back (`43`), glowing iPhone live typing birthday chat (`44`), and sleek bottom music pill (`../audio/birthday.mp3` or Web Audio music-box fallback).
+- **2026-12-27 (Update 9) — Birthday Page Polish (Remove Lanyard/UI Clutter, Fractal Fire Burn, Sticky Zoom Fix & Looping `Happy Birthday to You.mp3`):**
+  1. Removed `#sec-lanyard` (`Ảnh 1`), `#bday-audio-pill`, `#curtain-skip-btn` (`Mở màn`), and `.mag-controls` / `.mag-hint` (direct click-on-page flipping retained).
+  2. Upgraded `initBirthdayAudio()` to headless continuous autoplay (`loop = true`) of `../audio/Happy%20Birthday%20to%20You.mp3` from curtain open with silent one-time gesture unlock on autoplay block.
+  3. Replaced flat sine-clipping burn on `20` with a true 2D multi-octave value-noise organic fire dissolve (`280 × 160` local offscreen canvas, `100% file://`-safe) featuring charred burnt-through holes, multi-zone thermal glow (`white → gold → molten orange → deep red ember → charred crust`), soft blur bloom halo, and fine streaking sparks matching `Ảnh 2`.
+  4. Fixed sticky scroll breakage in `#sec-zoom-gallery` by switching `html, body` from `overflow-x: hidden` to `overflow-x: clip`, reduced height `220dvh → 155dvh` (eliminating the black void), balanced zoom range `scale(1.58 → 1.0)` centered on `#36`, and reassigned slot `43` into the 3-column 7-photo Bento grid (`39, 36, 43` center column) matching `Ảnh 6` while preserving all `44/44` photo slots (`01`–`44`).
+- **2026-12-27 (Update 10) — Birthday Section 1 (`#age-21-celebration`) Visual Redesign Matching Reference Image 1 (Keep Age `21`, No Music Pill):**
+  1. Rebuilt `#age-21-celebration` in `birthday/index.html`, `styles/birthday.css`, and `scripts/birthday.js` into 5 depth-ordered layers: `#balloon-layer-back` (`z-index: 2`, 4 lightly blurred back balloons), `.giant-21-wrap` (`z-index: 4`, massive `clamp(10.5rem, 31vw, 23.5rem)` warm-white `21`), `#bubble-scatter-layer` (`z-index: 5`, single organic sweeping wave of 3D inflated white clay/bubble `Happy Birthday` letters + 3 glossy SVG props: tilted party popper cone, cream-gold birthday cake with glowing candle, pink mini-balloon with curly string), `#balloon-layer-mid` (`z-index: 6`, 4 semi-translucent glossy latex balloons overlapping in front of `21`), and `#balloon-layer-front` (`z-index: 9`, 2 large close-up bokeh-blurred pastel-pink & emerald-green corner balloons).
+  2. Refined `.cinema-backdrop img` from `blur(4px) brightness(0.46)` to `blur(1.5px) brightness(0.6) saturate(1.08)` so backdrop photo `01` breathes naturally behind the composition, and simplified `#scroll-down-hint` to a minimal down-chevron SVG with no text (`CUỘN XUỐNG NHÉ` removed).
+  3. Kept age strictly as **`21`**, preserved headless looping `Happy Birthday to You.mp3` with zero music player pill, preserved `overflow-x: clip`, and kept all `44/44` photo slots intact.
+- **2026-12-27 (Update 11) — One-Shot Upward Balloon/Letter Fly-Away (`20261227-1500-20.1829589.mp4`) & `3.5s` Audio Autoplay Timeline:**
+  1. Tuned `@keyframes balloonFlyUp` (`1 forwards`, no loop) to glide continuously upward from `112vh` through the Reference Image 1 hero composition (`38%`) and exit completely off the top (`-165vh`, `opacity: 0`) with true 3D depth parallax speeds across `#balloon-layer-front` (`3.6–4.0s`), `#balloon-layer-mid` (`4.2–4.8s`), and `#balloon-layer-back` (`4.8–5.4s`).
+  2. Replaced `bubblePopIn`/`propPopIn` + infinite bobbing on `.bubble-char-3d` and `.bday-prop-3d` with one-shot `@keyframes bubbleFlyUp` and `@keyframes propFlyUp` (`1 forwards`, no loop, `4.6–5.3s`): `Happy Birthday` and the 3 SVG props drift upward from `+58vh`, sweep across `21` in their organic wave, and float softly away (`-68vh`, `opacity: 0`) leaving giant `21` crisp and clean.
+  3. Added hidden `<audio id="bday-bgm" src="../audio/Happy%20Birthday%20to%20You.mp3" preload="auto" loop playsinline></audio>` in `birthday/index.html` and upgraded `initBirthdayAudio()` to trigger at `3500ms` from `DOMContentLoaded` with direct unmuted play → `NotAllowedError` muted-play/immediate-unmute attempt → `canplay` retry → silent one-time gesture unlock fallback (no UI pill).
+- **2026-12-27 (Update 12) — Continuous Helium Buoyancy Engine, Smaller Glossy Balloons & 3D Balloon-Shaped `Happy Birthday` Letters:**
+  1. Added shared `<svg class="bday-svg-defs">` inside `#age-21-celebration` (`birthday/index.html`) defining `#balloonLetterFill` pearl-white radial gradient and `#balloonLetter3D` specular-lighting SVG filter (`feGaussianBlur` + `feSpecularLighting` + `feDropShadow`, 100% `file://`-safe).
+  2. Rebuilt `.bubble-char-3d` letters as inline SVG 3D inflated puffy white balloon letters with rounded strokes, knot, and delicate curly string, spaced horizontally at ~`6.3%` center-to-center (`~1` full letter-width gap between adjacent letters) across the giant `21` stage alongside the 3 scaled-down birthday props.
+  3. Resized the glossy latex balloons across 3 depth layers (`12` balloons total: `4` back, `5` mid, `3` bokeh foreground) down to more balanced, natural proportions (`50–98px` back, `60–120px` mid, `68–146px` bokeh front) with tightened string heights (`clamp(72px, 14vh, 138px)`).
+  4. Replaced one-shot CSS `@keyframes balloonFlyUp` / `bubbleFlyUp` / `propFlyUp` with a continuous `requestAnimationFrame` helium buoyancy loop (`startCelebrationFloatEngine()`, paused automatically off-screen via `IntersectionObserver`): both the colorful balloons and the `Happy Birthday` balloon-letter wave glide smoothly bottom-to-top with natural sinusoidal drift, gentle tilt wobble, zero mid-screen pause or fade, and seamless bottom wrap-around.
+- **2026-12-27 (Update 13) — 2× Larger 2-Line `Happy / Birthday` Balloon Letters & One-Shot Non-Looping Flight:**
+  1. Doubled `.bubble-char-3d` letter size from `clamp(44px, 4.2vw, 66px)` to `clamp(88px, 8.6vw, 134px)` across `styles/birthday.css` and `scripts/birthday.js`.
+  2. Split the balloon-letter wave into 2 clean rows: `Happy` (`H, a, p, p, y` at `22%–78%`, `waveY: 0–30px`) above `Birthday` (`B, i, r, t, h, d, a, y` at `11.5%–88.5%`, `waveY: 172–202px`), with the 3 festive props (party popper, cake, mini pink balloon) centered cleanly between the two rows (`waveY: 108–114px`).
+  3. Switched `stepCelebrationFloat()` to one-shot non-looping flight (`done` flag per balloon, `waveDone` flag for the letter wave): each balloon and the `Happy / Birthday` wave glide upward from bottom to completely past the top edge once, hide cleanly (`visibility: hidden`), and stop the `requestAnimationFrame` loop (`floatRunning = false`).
+- **2026-12-27 (Update 14) — Keep Full Original Color on Section 2 Ribbon Gallery:**
+  1. Removed `filter: grayscale(78%) contrast(0.96)` from `.ribbon-card` in `styles/birthday.css` so all 14 ribbon photos render in full natural color by default.
+  2. Updated `.ribbon-card:hover` to `filter: brightness(1.04) contrast(1.03)` for a subtle lift without shifting color.
+- **2026-12-27 (Update 15) — Full Uncropped Image Display Across Natural Aspect Ratios (Sections 2–6):**
+  1. Switched Section 2 (`.ribbon-card`) from fixed `1:1` crop to auto-sized natural aspect framing (`max-width: clamp(76px, 7.8vw, 112px)`, `max-height: clamp(86px, 9.4vw, 132px)`, `object-fit: contain`).
+  2. Switched Section 3 (`.polaroid-frame`) from fixed `4 / 4.6` crop to auto-height uncropped framing (`max-height: clamp(190px, 24vw, 290px)`, `object-fit: contain`, `#f7f4ee` background).
+  3. Switched Section 4 VOGUE magazine images (`.vogue-cover-img img`, `.mag-photo-box img`, `.mag-whos-photo img`, `.mag-framed-img img`, `.mag-mem-hero img`) and Section 5 Bento grid (`.bento-item img`) to `object-fit: contain` with harmonized matte backgrounds (`#f4efe6` cream inside magazine pages, `#121216` inside Bento).
+  4. Switched Section 6 soft-brush canvas (`initBrushReveal()` in `scripts/birthday.js`) from cover to contain scaling so portrait `42.jpg` reveals 100% uncropped, and added `object-position: center 20%` on Section 7 circular avatar (`.phone-avatar img`).
+- **2026-12-27 (Update 16) — Restore Full-Bleed Frame Sizes & Upgrade Magazine Pages 02, 04, 08:**
+  1. Reverted Sections 2–6 back to their original crisp full-bleed `object-fit: cover` frames (`.ribbon-card` `1:1` keeping full original color, `.polaroid-frame` `4 / 4.6`, `.vogue-cover-img` & magazine photos, `.bento-item`, and `initBrushReveal()` cover math). Kept `object-position: center 20%` on `.phone-avatar img`.
+  2. Fixed page 02 (`A CURATED GLIMPSE`, `.toc-grid-2x2`) overflow by adding `min-height: 0; padding: 2px 6px 4px;` and `margin-bottom: 18px` on `.mag-toc-right .mag-caption-center` so all 4 photo boxes, caption, and page number `02` fit cleanly inside the page.
+  3. Redesigned pages 04 (`.mag-stack-2`) and 08 (`.mag-mem-pair`) from stacked horizontal rectangles into 2-column staggered `9:16` editorial frames (first photo upper-left, second photo lower-right) with `object-position: center 22%`.
+- **2026-12-28 (Update 17) — Complete 4th Anniversary Experience (Middle Door `anniversary/`) & 12-Photo Folder:**
+  1. Created `pictures/anniversary/` with slot-by-slot Vietnamese `README.txt` for `12` images (`01`–`12`, auto-probing `.jpg/.jpeg/.png/.webp`, padded & unpadded, with styled editorial placeholders).
+  2. Rebuilt `anniversary/index.html` and created `styles/anniversary.css` & `scripts/anniversary.js` faithfully matching `video_anni_tongthe.mp4` and reference images `1–13` across 5 stages: hand-sketched pink gift box (`For you, my baby.`), dark canvas 3D blooming rose & petal vortex transitioning into glowing pink particle morphing text (`HAPPY ANNIVERSARY`, `4 NĂM LUÔN NÈ`, `THƯƠNG EM NHẤT`, `LOVE YOU` — each held for `3000ms`), warm vintage parchment scroll (`From me to you.`, hand-drawn couple SVG, quote note, pixel heart padlock), passkey keypad (`PASSKEY = '3112'`) with rotating 8-rose wreath loader and `✓ Unlocked` reveal, and the 12-photo scattered Polaroid wall with lightbox + lined handwritten Vietnamese love letter + `I will always love you` footer.
+- **2026-12-28 (Update 18) — Static Gift Box, Reliable Click Target, Scroll Fix & `YÊU EM CỨ ĐỂ ANH.mp3` Audio:**
+  1. Removed idle floating animation and hover/active transforms on `.gift-sketch-btn` in `styles/anniversary.css` so the hand-sketched gift box sits completely still and easy to click; expanded click target to `#gift-center-wrap` (box + heading + `(tap to open)`).
+  2. Added hidden looping `<audio id="anni-bgm" src="../audio/Y%C3%8AU%20EM%20C%E1%BB%A8%20%C4%90%E1%BB%82%20ANH.mp3">` in `anniversary/index.html` and `startAnniAudio()` called synchronously inside the gift click handler for guaranteed unmuted playback from the moment the gift is opened.
+  3. Added explicit `height: auto; overflow-y: auto;` on `html, body` in `styles/anniversary.css` to override `base.css`'s `overflow: hidden; height: 100%;` so Stages 3 & 5 scroll smoothly.
+- **2026-12-28 (Update 19) — Fix Invisible `#stage-passkey` Click-Blocking Bug:**
+  1. Added `.anni-stage:not(.is-active), .anni-stage:not(.is-active) * { pointer-events: none !important; }` and scoped `.passkey-subview.is-active` to `.stage-passkey.is-active .passkey-subview.is-active` in `styles/anniversary.css`. Previously, `#passkey-view-pad` (inside inactive `#stage-passkey`, `z-index: 60`) overrode `visibility` and `pointer-events` and silently intercepted all clicks on `#stage-gift`.
+- **2026-12-28 (Update 20) — Bespoke Anniversary Illustrations, 8s Real Velvet Petals, Uniform Pink Burst, Wrong-Passkey Popup & Handwriting Letter Reveal:**
+  1. Generated and cleanly alpha-matted 4 bespoke raster sprites in `assets/sprites/`: `anni-gift-box.png` (hand-sketched colored-pencil pink gift box matching Image 2), `anni-petals-sheet.png` (2×2 matte velvet crimson rose petals with pale blush bases matching Image 4), `anni-couple.png` (watercolor sitting couple holding hands matching Image 8), and `anni-dried-roses.png` (vintage dried terracotta rose corner cluster matching Image 8).
+  2. Refined both pixel-art heart padlocks to a softer `24×24` pastel peach-apricot style matching Image 9 and expanded `.story-lock-wrap` to `88vh` so the padlock sits serenely centered on warm parchment.
+  3. Rebuilt `startCinemaSequence()` in `scripts/anniversary.js`: `8000ms` (full 8s) continuous stream of 95 real velvet rose petals drifting outward in 3D perspective → center-to-fullscreen explosion of `2,300` uniform round rose-pink beads matching the petal color (Image 5) → smooth coalescence into the 4 user phrases (3s hold each).
+  4. Removed `.passkey-hint` (`Gợi ý: 3112`) and added `#passkey-wrong-modal` showing `"Mon cần mật khẩu phải khum, hun 1 cái có 1 số ❤️"` on wrong passkey entry.
+  5. Added `prepareLetterSpans()` / `startLetterWriting()` (`IntersectionObserver`-triggered smooth character-by-character handwriting reveal with gentle blinking ink caret and natural punctuation pauses, zero layout shift).
+- **2026-12-28 (Update 21) — True 3D Z-Tunnel Rose Choreography (`20261228-0801-10.5192540.mp4`) & Exact 12-Photo Polaroid Fit:**
+  1. Rebuilt `startCinemaSequence()` in `scripts/anniversary.js` on a pure `#000000` backdrop with a pre-rendered `512×512` depth-of-field blurred copy of `anni-petals-sheet.png` (`bctx.filter = 'blur(5px)'`, feature-guarded): `0–0.95s` rotating crimson rose bud (`14` golden-angle petals) → `0.95–1.75s` dramatic close-up lens fly-through (`18` blurred petals) → `1.1–8.0s` depth-sorted 3D perspective Z-tunnel (`118` petals with organic wave surges) → `8.0–9.95s` radial burst of `2,600` uniform fine ruby-pink dots (`r = 1.45–1.9px`) settling across the viewport → 4 user phrases (`3000ms` hold each).
+  2. Matched all 12 Polaroid frames (`anniversary/index.html`, `styles/anniversary.css`) to the exact natural pixel dimensions measured in `pictures/anniversary/` (`r-3-4`, `r-9-16`, `r-1-1`, `r-4-3`, and `r-strip` `853 / 2560`) balanced cleanly across 4 columns (`4.44 / 4.44 / 4.75 / 4.00`), plus dynamic `box.style.aspectRatio = \`\${natW} / \${natH}\`` sync in `hydrateGalleryPhotos()` so zero pixels are ever cropped even if photos are swapped later.
